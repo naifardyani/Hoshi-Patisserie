@@ -60,6 +60,18 @@ offset_bottom = 189.0
 layout_mode = 2
 text = "Woww! It's delicious!"
 
+[node name="SatisfactionBar" type="ProgressBar" parent="Stagelayer/CustomerArea" unique_id=1420387549]
+layout_mode = 0
+offset_left = 112.0
+offset_top = 38.0
+offset_right = 451.0
+offset_bottom = 65.0
+
+[node name="SatisfactionLabel" type="Label" parent="Stagelayer/CustomerArea/SatisfactionBar" unique_id=1487015059]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
 [node name="CounterTable" type="TextureRect" parent="Stagelayer" unique_id=1254170878]
 layout_mode = 0
 offset_top = 361.0

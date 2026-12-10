@@ -5,13 +5,15 @@ extends Control
 
 
 const OPPOSITE_FLAVORS: Dictionary = {
-	"Warm": "Chilled",
-	"Chilled": "Warm",
-	"Sweet": "Bitter",
-	"Bitter": "Sweet",
-	"Crisp": "Floral",
-	"Floral": "Crisp",
+	"WARM": "CHILLED",
+	"CHILLED": "WARM",
+	"SWEET": "BITTER",
+	"BITTER": "SWEET",
+	"CRISP": "FUDGY",
+	"FUDGY": "CRISP",
 }
+
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
