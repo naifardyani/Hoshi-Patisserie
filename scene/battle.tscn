@@ -1,0 +1,145 @@
+[gd_scene format=3 uid="uid://b62s35kuoreic"]
+
+[node name="BattleUI" type="Control" unique_id=1330597307]
+layout_mode = 3
+anchor_right = 0.17400001
+anchor_bottom = 0.19000001
+offset_right = -222.72002
+offset_bottom = -136.8
+
+[node name="Stagelayer" type="Control" parent="." unique_id=983327302]
+anchors_preset = 0
+offset_right = 1293.0
+offset_bottom = 578.0
+
+[node name="StageBackground" type="TextureRect" parent="Stagelayer" unique_id=807336252]
+modulate = Color(1, 0.5176471, 1, 1)
+self_modulate = Color(0.48893178, 0.060104378, 0.45930248, 1)
+clip_children = 1
+layout_mode = 0
+offset_right = 1314.0
+offset_bottom = 729.0
+
+[node name="CustomerArea" type="Control" parent="Stagelayer" unique_id=1334319346]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="CustomerPortrait" type="TextureRect" parent="Stagelayer/CustomerArea" unique_id=1324042472]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ReactionBubble" type="PanelContainer" parent="Stagelayer/CustomerArea" unique_id=794969506]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ReactionLabel" type="Label" parent="Stagelayer/CustomerArea/ReactionBubble" unique_id=653613523]
+layout_mode = 2
+
+[node name="CounterTable" type="TextureRect" parent="Stagelayer" unique_id=1254170878]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="PlatingBoard" type="PanelContainer" parent="Stagelayer" unique_id=1398693346]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="BoardVBox" type="VBoxContainer" parent="Stagelayer/PlatingBoard" unique_id=458771954]
+layout_mode = 2
+
+[node name="TopRow" type="HBoxContainer" parent="Stagelayer/PlatingBoard/BoardVBox" unique_id=706837018]
+layout_mode = 2
+
+[node name="OrderTitle" type="Label" parent="Stagelayer/PlatingBoard/BoardVBox/TopRow" unique_id=1159372159]
+layout_mode = 2
+
+[node name="LastFlavorBadge" type="PanelContainer" parent="Stagelayer/PlatingBoard/BoardVBox/TopRow" unique_id=459818220]
+layout_mode = 2
+
+[node name="LastFlavorLabel" type="Label" parent="Stagelayer/PlatingBoard/BoardVBox/TopRow/LastFlavorBadge" unique_id=1059570519]
+layout_mode = 2
+
+[node name="PastryPreview" type="TextureRect" parent="Stagelayer/PlatingBoard/BoardVBox" unique_id=90570696]
+layout_mode = 2
+
+[node name="CravingLocksRow" type="HBoxContainer" parent="Stagelayer/PlatingBoard/BoardVBox" unique_id=481222487]
+layout_mode = 2
+
+[node name="Craving1" type="PanelContainer" parent="Stagelayer/PlatingBoard/BoardVBox/CravingLocksRow" unique_id=1217375816]
+layout_mode = 2
+
+[node name="Craving2" type="PanelContainer" parent="Stagelayer/PlatingBoard/BoardVBox/CravingLocksRow" unique_id=667009795]
+layout_mode = 2
+
+[node name="Craving3" type="PanelContainer" parent="Stagelayer/PlatingBoard/BoardVBox/CravingLocksRow" unique_id=2128559582]
+layout_mode = 2
+
+[node name="StatusPanel" type="PanelContainer" parent="Stagelayer" unique_id=1685356095]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="StatusVBox" type="VBoxContainer" parent="Stagelayer/StatusPanel" unique_id=429147734]
+layout_mode = 2
+
+[node name="DayHeaderLabel" type="Label" parent="Stagelayer/StatusPanel/StatusVBox" unique_id=693361016]
+layout_mode = 2
+
+[node name="HPBar" type="ProgressBar" parent="Stagelayer/StatusPanel/StatusVBox" unique_id=32142526]
+layout_mode = 2
+
+[node name="HPLabel" type="Label" parent="Stagelayer/StatusPanel/StatusVBox/HPBar" unique_id=2126581192]
+layout_mode = 0
+offset_right = 172.0
+offset_bottom = 23.0
+
+[node name="SPBar" type="ProgressBar" parent="Stagelayer/StatusPanel/StatusVBox" unique_id=735863621]
+layout_mode = 2
+
+[node name="SPLabel" type="Label" parent="Stagelayer/StatusPanel/StatusVBox/SPBar" unique_id=480091853]
+layout_mode = 0
+offset_top = 31.0
+offset_right = 40.0
+offset_bottom = 54.0
+
+[node name="TurnLabel" type="Label" parent="Stagelayer/StatusPanel/StatusVBox" unique_id=698446822]
+layout_mode = 2
+
+[node name="HandHUD" type="Control" parent="." unique_id=1002841666]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="SkillInfoBanner" type="PanelContainer" parent="HandHUD" unique_id=380362509]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="DeckSwitcher" type="HBoxContainer" parent="HandHUD" unique_id=1042753339]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="CardViewport" type="Control" parent="HandHUD" unique_id=1101656391]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="AssistCardButton" type="Button" parent="HandHUD" unique_id=518020626]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+
+[node name="FinisherButton" type="Button" parent="HandHUD" unique_id=1028517694]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+
+[node name="SabotageLayer" type="Control" parent="." unique_id=399555107]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
