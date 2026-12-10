@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://ct5kggbl1a6jy"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_4813a"]
+
+[node name="SkillCard" type="Button" unique_id=896807083]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CardVBox" type="VBoxContainer" parent="." unique_id=806271612]
+layout_mode = 0
+offset_left = 504.0
+offset_top = 442.0
+offset_right = 740.0
+offset_bottom = 624.0
+
+[node name="TagHeader" type="PanelContainer" parent="CardVBox" unique_id=483600052]
+layout_mode = 2
+
+[node name="TagLabel" type="Label" parent="CardVBox/TagHeader" unique_id=1799470868]
+layout_mode = 2
+text = "[Flavorrr]"
+
+[node name="CardTitleLabel" type="Label" parent="." unique_id=1002735636]
+layout_mode = 0
+offset_left = 562.0
+offset_top = 72.0
+offset_right = 668.0
+offset_bottom = 100.0
+text = "Honey Glaze"
+
+[node name="CardIcon" type="TextureRect" parent="." unique_id=13363914]
+layout_mode = 0
+offset_left = 495.0
+offset_top = 156.0
+offset_right = 716.0
+offset_bottom = 348.0
+texture = SubResource("PlaceholderTexture2D_4813a")
+
+[node name="Cost" type="Label" parent="." unique_id=2089217108]
+layout_mode = 0
+offset_left = 537.0
+offset_top = 501.0
+offset_right = 594.0
+offset_bottom = 524.0
+text = "[-15 SP]"

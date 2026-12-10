@@ -1,52 +1,78 @@
 [gd_scene format=3 uid="uid://b62s35kuoreic"]
 
+[ext_resource type="Script" uid="uid://dr8e4ej4p6xkr" path="res://script/battle.gd" id="1_afp2b"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_hxu56"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_ffp3s"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_2fwvj"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_0iwki"]
+
 [node name="BattleUI" type="Control" unique_id=1330597307]
 layout_mode = 3
 anchor_right = 0.17400001
 anchor_bottom = 0.19000001
 offset_right = -222.72002
 offset_bottom = -136.8
+script = ExtResource("1_afp2b")
 
 [node name="Stagelayer" type="Control" parent="." unique_id=983327302]
 anchors_preset = 0
 offset_right = 1293.0
-offset_bottom = 578.0
+offset_bottom = 471.0
 
 [node name="StageBackground" type="TextureRect" parent="Stagelayer" unique_id=807336252]
-modulate = Color(1, 0.5176471, 1, 1)
-self_modulate = Color(0.48893178, 0.060104378, 0.45930248, 1)
 clip_children = 1
 layout_mode = 0
-offset_right = 1314.0
-offset_bottom = 729.0
+offset_left = -53.0
+offset_top = -62.0
+offset_right = 1270.0
+offset_bottom = 399.0
+texture = SubResource("PlaceholderTexture2D_hxu56")
+expand_mode = 1
 
 [node name="CustomerArea" type="Control" parent="Stagelayer" unique_id=1334319346]
 anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = -45.0
+offset_top = -5.0
+offset_right = 1242.0
+offset_bottom = 382.0
 
 [node name="CustomerPortrait" type="TextureRect" parent="Stagelayer/CustomerArea" unique_id=1324042472]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 515.0
+offset_top = 96.0
+offset_right = 833.0
+offset_bottom = 353.0
+texture = SubResource("PlaceholderTexture2D_ffp3s")
 
 [node name="ReactionBubble" type="PanelContainer" parent="Stagelayer/CustomerArea" unique_id=794969506]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+layout_mode = 1
+anchors_preset = -1
+offset_left = 270.0
+offset_top = 119.0
+offset_right = 475.0
+offset_bottom = 189.0
 
 [node name="ReactionLabel" type="Label" parent="Stagelayer/CustomerArea/ReactionBubble" unique_id=653613523]
 layout_mode = 2
+text = "Woww! It's delicious!"
 
 [node name="CounterTable" type="TextureRect" parent="Stagelayer" unique_id=1254170878]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_top = 361.0
+offset_right = 1291.0
+offset_bottom = 595.0
+texture = SubResource("PlaceholderTexture2D_2fwvj")
 
 [node name="PlatingBoard" type="PanelContainer" parent="Stagelayer" unique_id=1398693346]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 458.0
+offset_top = 384.0
+offset_right = 817.0
+offset_bottom = 585.0
 
 [node name="BoardVBox" type="VBoxContainer" parent="Stagelayer/PlatingBoard" unique_id=458771954]
 layout_mode = 2
@@ -65,6 +91,7 @@ layout_mode = 2
 
 [node name="PastryPreview" type="TextureRect" parent="Stagelayer/PlatingBoard/BoardVBox" unique_id=90570696]
 layout_mode = 2
+texture = SubResource("PlaceholderTexture2D_0iwki")
 
 [node name="CravingLocksRow" type="HBoxContainer" parent="Stagelayer/PlatingBoard/BoardVBox" unique_id=481222487]
 layout_mode = 2
@@ -79,11 +106,15 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="StatusPanel" type="PanelContainer" parent="Stagelayer" unique_id=1685356095]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+layout_mode = 1
+anchors_preset = -1
+offset_left = 50.0
+offset_top = 402.0
+offset_right = 300.0
+offset_bottom = 551.0
 
 [node name="StatusVBox" type="VBoxContainer" parent="Stagelayer/StatusPanel" unique_id=429147734]
+propagate_maximum_size = false
 layout_mode = 2
 
 [node name="DayHeaderLabel" type="Label" parent="Stagelayer/StatusPanel/StatusVBox" unique_id=693361016]
@@ -94,8 +125,10 @@ layout_mode = 2
 
 [node name="HPLabel" type="Label" parent="Stagelayer/StatusPanel/StatusVBox/HPBar" unique_id=2126581192]
 layout_mode = 0
-offset_right = 172.0
-offset_bottom = 23.0
+offset_left = 123.0
+offset_top = 153.0
+offset_right = 295.0
+offset_bottom = 176.0
 
 [node name="SPBar" type="ProgressBar" parent="Stagelayer/StatusPanel/StatusVBox" unique_id=735863621]
 layout_mode = 2
@@ -108,26 +141,36 @@ offset_bottom = 54.0
 
 [node name="TurnLabel" type="Label" parent="Stagelayer/StatusPanel/StatusVBox" unique_id=698446822]
 layout_mode = 2
+text = "Turn [No]/7"
 
 [node name="HandHUD" type="Control" parent="." unique_id=1002841666]
 anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = -8.0
+offset_top = 596.0
+offset_right = 1285.0
+offset_bottom = 1073.0
+mouse_filter = 1
 
 [node name="SkillInfoBanner" type="PanelContainer" parent="HandHUD" unique_id=380362509]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 216.0
+offset_top = 67.0
+offset_right = 256.0
+offset_bottom = 107.0
 
 [node name="DeckSwitcher" type="HBoxContainer" parent="HandHUD" unique_id=1042753339]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 189.0
+offset_top = 80.0
+offset_right = 229.0
+offset_bottom = 120.0
 
 [node name="CardViewport" type="Control" parent="HandHUD" unique_id=1101656391]
 anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 368.0
+offset_top = 373.0
+offset_right = 408.0
+offset_bottom = 413.0
 
 [node name="AssistCardButton" type="Button" parent="HandHUD" unique_id=518020626]
 layout_mode = 0
@@ -141,5 +184,7 @@ offset_bottom = 8.0
 
 [node name="SabotageLayer" type="Control" parent="." unique_id=399555107]
 anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 342.0
+offset_top = 396.0
+offset_right = 382.0
+offset_bottom = 436.0
