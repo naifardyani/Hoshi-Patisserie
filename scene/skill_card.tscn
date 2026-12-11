@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://ct5kggbl1a6jy"]
 
+[ext_resource type="Script" uid="uid://crl05oyodh57b" path="res://script/skill_card.gd" id="1_ksy2o"]
+
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_4813a"]
 
 [node name="SkillCard" type="Button" unique_id=896807083]
@@ -8,6 +10,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_ksy2o")
 
 [node name="CardVBox" type="VBoxContainer" parent="." unique_id=806271612]
 layout_mode = 0

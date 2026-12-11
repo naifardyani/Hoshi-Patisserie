@@ -1,18 +1,11 @@
 extends Control
 
 @export var skill_card_scene: PackedScene
+const DEFAULT_SKILL_CARD_PATH: String = "res://scene/skill_card.tscn"
 
 
-
-const OPPOSITE_FLAVORS: Dictionary = {
-	"WARM": "CHILLED",
-	"CHILLED": "WARM",
-	"SWEET": "BITTER",
-	"BITTER": "SWEET",
-	"CRISP": "FUDGY",
-	"FUDGY": "CRISP",
-}
-
+@onready var stage_layer: Control = find_child("Stagelayer", true, false)
+@onready var stage_layer: Control = find_child("Stagelayer", true, false)
 
 
 # Called when the node enters the scene tree for the first time.
