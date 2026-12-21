@@ -5,19 +5,32 @@
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_4813a"]
 
 [node name="SkillCard" type="Button" unique_id=896807083]
+custom_maximum_size = Vector2(145, 195)
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 297.0
+offset_top = 527.0
+offset_right = -838.0
+offset_bottom = 2.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_ksy2o")
 
 [node name="CardVBox" type="VBoxContainer" parent="." unique_id=806271612]
 layout_mode = 0
-offset_left = 504.0
-offset_top = 442.0
-offset_right = 740.0
-offset_bottom = 624.0
+offset_left = 16.5
+offset_top = 78.5
+offset_right = 113.5
+offset_bottom = 160.5
+
+[node name="CardTitleLabel" type="Label" parent="CardVBox" unique_id=1002735636]
+layout_mode = 2
+text = "Honey Glaze"
+
+[node name="CardIcon" type="TextureRect" parent="CardVBox" unique_id=13363914]
+layout_mode = 2
+texture = SubResource("PlaceholderTexture2D_4813a")
 
 [node name="TagHeader" type="PanelContainer" parent="CardVBox" unique_id=483600052]
 layout_mode = 2
@@ -26,26 +39,6 @@ layout_mode = 2
 layout_mode = 2
 text = "[Flavorrr]"
 
-[node name="CardTitleLabel" type="Label" parent="." unique_id=1002735636]
-layout_mode = 0
-offset_left = 562.0
-offset_top = 72.0
-offset_right = 668.0
-offset_bottom = 100.0
-text = "Honey Glaze"
-
-[node name="CardIcon" type="TextureRect" parent="." unique_id=13363914]
-layout_mode = 0
-offset_left = 495.0
-offset_top = 156.0
-offset_right = 716.0
-offset_bottom = 348.0
-texture = SubResource("PlaceholderTexture2D_4813a")
-
-[node name="Cost" type="Label" parent="." unique_id=2089217108]
-layout_mode = 0
-offset_left = 537.0
-offset_top = 501.0
-offset_right = 594.0
-offset_bottom = 524.0
+[node name="Cost" type="Label" parent="CardVBox" unique_id=2089217108]
+layout_mode = 2
 text = "[-15 SP]"

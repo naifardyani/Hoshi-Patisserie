@@ -8,8 +8,12 @@ var view : BattleView
 
 var is_guarding: bool = false
 var assist_used: bool = false
-var is_player_turn: bool = true
 var active_deck_index: int = 0
+
+var _day: int = 1
+var is_player_turn: bool = true
+var _battle_over: bool = false
+var _is_serving: bool = false
 
 var last_flavor:String = "NEUTRAL"
 var craving_locks: Array[Dictionary] = [

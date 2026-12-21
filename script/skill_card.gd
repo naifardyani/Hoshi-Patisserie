@@ -41,6 +41,13 @@ func setup(data: Dictionary, technique: bool) -> void:
 	skill_data = data
 	is_technique = technique
 	
+	card_title_label.text = str(data.get("name", ""))
+	
+	tag_header.visible = is_technique
+	if is_technique:
+		var tag: String = data.get()
+
+	
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

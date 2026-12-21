@@ -1,12 +1,22 @@
 extends Node
 class_name BattleConfig
 
+# Early Player Stats
+const MAX_HP : int = 100
+const START_HP : int = 100
+const MAX_SP : int = 100
+const START_SP : int = 60
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
+const MAX_SATISFACTION: int = 100
 
+const NEUTRAL_FLAVOR: String = "NEUTRAL"
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+#Battle Rules (FUTURE ME, PLEASE ADJUST IT TO MAKE IT BALANCE LATER)
+const CLASH_SATISFACTION_PENALTY: int = 20
+const CLASH_HP_PENALTY: int = 10
+const LOCK_SATISFACTION_BONUS: int = 25
+const STACK_SATISFACTION_BONUS: int = 8
+const CUSTOMER_STRESS_HP: int = 10
+const QUARD_REDUCTION: float = 0.6
+const WHISK_SP_GAIN: int = 25
+const CHAMOMILE_HP_GAIN: int = 25
