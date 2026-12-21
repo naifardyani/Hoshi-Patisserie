@@ -1,11 +1,57 @@
+# the data for all customer every day
 extends Node
+class_name NightDatabase
 
+const NIGHT: Dictionary = {
+	1: {"turn_limit" : 7,  "customer" : [
+		{"name": "Customer 1", "desc": "Lorem ipsum dolor sit amet1", "greetings": "Hi. This is my first time here. Have any speciality?", "locks": ["WARM", "CRISP"]},
+		{"name": "Customer 2", "desc": "Lorem ipsum dolor sit amet2", "greetings": "Greetings2", "locks": ["CHILLED", "BITTER"]},
+		{"name": "Customer 3", "desc": "Lorem ipsum dolor sit amet3", "greetings": "Greetings3", "locks": ["SWEET", "FUDGY"]},	
+	]
+		},
+	2: {"turn_limit" : 7,  "customer" : [
+		{"name": "Customer 1", "desc": "Lorem ipsum dolor sit amet1", "greetings": "Hi. This is my first time here. Have any speciality?", "locks": ["WARM", "CRISP"]},
+		{"name": "Customer 2", "desc": "Lorem ipsum dolor sit amet2", "greetings": "Greetings2", "locks": ["CHILLED", "BITTER"]},
+		{"name": "Customer 3", "desc": "Lorem ipsum dolor sit amet3", "greetings": "Greetings3", "locks": ["SWEET", "FUDGY"]},	
+	]
+		},
+	3: {"turn_limit" : 7,  "customer" : [
+		{"name": "Customer 1", "desc": "Lorem ipsum dolor sit amet1", "greetings": "Hi. This is my first time here. Have any speciality?", "locks": ["WARM", "CRISP"]},
+		{"name": "Customer 2", "desc": "Lorem ipsum dolor sit amet2", "greetings": "Greetings2", "locks": ["CHILLED", "BITTER"]},
+		{"name": "Customer 3", "desc": "Lorem ipsum dolor sit amet3", "greetings": "Greetings3", "locks": ["SWEET", "FUDGY"]},	
+	]
+		},
+	4: {"turn_limit" : 7,  "customer" : [
+		{"name": "Customer 1", "desc": "Lorem ipsum dolor sit amet1", "greetings": "Hi. This is my first time here. Have any speciality?", "locks": ["WARM", "CRISP"]},
+		{"name": "Customer 2", "desc": "Lorem ipsum dolor sit amet2", "greetings": "Greetings2", "locks": ["CHILLED", "BITTER"]},
+		{"name": "Customer 3", "desc": "Lorem ipsum dolor sit amet3", "greetings": "Greetings3", "locks": ["SWEET", "FUDGY"]},	
+	]
+		},
+	5: {"turn_limit" : 7,  "customer" : [
+		{"name": "Customer 1", "desc": "Lorem ipsum dolor sit amet1", "greetings": "Hi. This is my first time here. Have any speciality?", "locks": ["WARM", "CRISP"]},
+		{"name": "Customer 2", "desc": "Lorem ipsum dolor sit amet2", "greetings": "Greetings2", "locks": ["CHILLED", "BITTER"]},
+		{"name": "Customer 3", "desc": "Lorem ipsum dolor sit amet3", "greetings": "Greetings3", "locks": ["SWEET", "FUDGY"]},	
+	]
+		},
+	6: {"turn_limit" : 7,  "customer" : [
+		{"name": "Customer 1", "desc": "Lorem ipsum dolor sit amet1", "greetings": "Hi. This is my first time here. Have any speciality?", "locks": ["WARM", "CRISP"]},
+		{"name": "Customer 2", "desc": "Lorem ipsum dolor sit amet2", "greetings": "Greetings2", "locks": ["CHILLED", "BITTER"]},
+		{"name": "Customer 3", "desc": "Lorem ipsum dolor sit amet3", "greetings": "Greetings3", "locks": ["SWEET", "FUDGY"]},	
+	]
+		},
+	7: {"turn_limit" : 7,  "customer" : [
+		{"name": "Customer 1", "desc": "Lorem ipsum dolor sit amet1", "greetings": "Hi. This is my first time here. Have any speciality?", "locks": ["WARM", "CRISP"]},
+		{"name": "Customer 2", "desc": "Lorem ipsum dolor sit amet2", "greetings": "Greetings2", "locks": ["CHILLED", "BITTER"]},
+		{"name": "Customer 3", "desc": "Lorem ipsum dolor sit amet3", "greetings": "Greetings3", "locks": ["SWEET", "FUDGY"]},	
+	]
+		}
+}
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
+static func get_night(day: int) -> Dictionary:
+	return NIGHT.get(clampi(day, 1, 7), NIGHT[1])
 
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+static func get_customer(day: int) -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	for customer in get_night(day).get("customer", []):
+		result.append(customer.duplicate())
+	return result
