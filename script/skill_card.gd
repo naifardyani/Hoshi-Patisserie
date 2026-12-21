@@ -27,15 +27,31 @@ func _on_mouse_entered() -> void:
 	
 func _on_focus_entered() -> void:
 	_animate_scale(1.16)
+	z_index = 4
+	card_focused.emit(self)
+	
+func _on_focus_excited() -> void:
+	_animate_scale(1.0)
+	z_index = 0
+	card_unfocused.emit(self)
+
+func _on_pressed() -> void:
+	card_activated.emit(self)
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	focus_mode = Control.FOCUS_ALL
 	if card_vbox != null:
 		card_vbox.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	
+		
+	var card_size: Vector2 = Vector2(145, 195)
+	size_flags_vertical = Control.SIZE_SHRINK_END
+	pivot_offset = Vector2(card_size.x / 2.0, card_size.y)
+		
 	mouse_entered.connect(_on_mouse_entered)
 	focus_entered.connect(_on_focus_entered)
+	focus_exited.connect(_on_focus_excited)
+	pressed.connect(_on_pressed)
 
 func setup(data: Dictionary, technique: bool) -> void:
 	skill_data = data
@@ -45,10 +61,9 @@ func setup(data: Dictionary, technique: bool) -> void:
 	
 	tag_header.visible = is_technique
 	if is_technique:
-		var tag: String = data.get()
-
-	
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+		var tag: String = data.get("tag", "")
+		tag_label.text = "[%s]" % tag
+		tag_header.self_modulate = SkillDatabase.FLAVORS_COLORS.get(tag, Color.WHITE_SMOKE)
+		cost_badge.text = "-%d SP" % int(data.get("sp", 0))
+	else:
+		cost_badge.text = str(data.get("badge", ""))

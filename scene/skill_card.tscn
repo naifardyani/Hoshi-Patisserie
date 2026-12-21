@@ -5,14 +5,15 @@
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_4813a"]
 
 [node name="SkillCard" type="Button" unique_id=896807083]
+custom_minimum_size = Vector2(145, 195)
 custom_maximum_size = Vector2(145, 195)
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 297.0
-offset_top = 527.0
-offset_right = -838.0
-offset_bottom = 2.0
+offset_left = 316.0
+offset_top = 401.0
+offset_right = -819.0
+offset_bottom = -124.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_ksy2o")

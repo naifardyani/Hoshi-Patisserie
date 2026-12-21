@@ -11,13 +11,13 @@ const OPPOSITE_FLAVORS: Dictionary = {
 }
 
 const FLAVORS_COLORS: Dictionary = {
-	"WARM" = Color("f85448ff"),
-	"CHILLED" = Color("#1c7fd6"),
-	"SWEET" = Color("#f76de5"),
-	"BITTER" = Color("#7ee093"),
-	"CRISP" = Color("e9be84ff"),
-	"FUDGY" = Color("241201ff"),
-	"NEUTRAL" = Color("495057")
+	"WARM" : Color("f85448ff"),
+	"CHILLED" : Color("#1c7fd6"),
+	"SWEET" : Color("#f76de5"),
+	"BITTER" : Color("#7ee093"),
+	"CRISP" : Color("e9be84ff"),
+	"FUDGY" : Color("241201ff"),
+	"NEUTRAL" : Color("495057")
 }
 
 const ALL_TECHNIQUES: Array[Dictionary] = [
@@ -96,21 +96,21 @@ const BASIC_ACTIONS: Array[Dictionary] = [
 static func get_equipped_technique() -> Array[Dictionary]:
 	var equipped: Array[Dictionary] = []
 	for i:int in range(4):
-		equipped.append(ALL_TECHNIQUES.duplicate())
+		equipped.append(ALL_TECHNIQUES[i].duplicate())
 	return equipped
 	
 #ambil 6 skill buat day 7 final boss :D
 static func get_all_technique() -> Array[Dictionary]:
 	var all_list: Array[Dictionary] = []
-	for i:int in range(6):
-		all_list.append(ALL_TECHNIQUES.duplicate())
+	for item: Dictionary in ALL_TECHNIQUES:
+		all_list.append(item.duplicate())
 	return all_list
 
 #ambil yg basic skill
 static func get_basic_actions() -> Array[Dictionary]:
 	var basics: Array[Dictionary] = []
-	for i:int in range(6):
-		basics.append(ALL_TECHNIQUES.duplicate())
+	for item: Dictionary in BASIC_ACTIONS:
+		basics.append(item.duplicate())
 	return basics
 	
 static func is_flavor_clash(last_tag: String, next_tag: String) -> bool:

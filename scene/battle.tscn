@@ -2,8 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dr8e4ej4p6xkr" path="res://script/battle.gd" id="1_afp2b"]
 [ext_resource type="Texture2D" uid="uid://bcjgd8pi7uqhv" path="res://assets/battle/table_perspective.png" id="2_ffp3s"]
-
-[sub_resource type="PackedScene" id="PackedScene_afp2b"]
+[ext_resource type="PackedScene" uid="uid://ct5kggbl1a6jy" path="res://scene/skill_card.tscn" id="2_soyo5"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_40db7"]
 
@@ -13,12 +12,14 @@
 
 [node name="BattleUI" type="Control" unique_id=1330597307]
 layout_mode = 3
-anchor_right = 0.17400001
-anchor_bottom = 0.19000001
-offset_right = -222.72002
-offset_bottom = -136.8
+anchor_top = 0.68500006
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_top = -493.20004
+offset_right = -640.0
+offset_bottom = -720.0
 script = ExtResource("1_afp2b")
-skill_card_scene = SubResource("PackedScene_afp2b")
+skill_card_scene = ExtResource("2_soyo5")
 
 [node name="ParallaxRig" type="Parallax2D" parent="." unique_id=1676591861]
 unique_name_in_owner = true
@@ -267,25 +268,36 @@ layout_mode = 2
 
 [node name="CardViewport" type="Control" parent="HandHUD" unique_id=1101656391]
 anchors_preset = 0
-offset_left = 368.0
-offset_top = 373.0
-offset_right = 408.0
-offset_bottom = 413.0
+offset_left = 76.0
+offset_top = -203.0
+offset_right = 1244.0
+offset_bottom = 89.0
 
 [node name="TechniqueDeck" type="HBoxContainer" parent="HandHUD/CardViewport" unique_id=863366342]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+unique_name_in_owner = true
+clip_contents = true
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.574
+anchor_bottom = 0.92300004
+offset_left = 65.0
+offset_top = 42.0
+offset_right = 72.56799
+offset_bottom = 13.021973
+alignment = 1
 
 [node name="BasicDeck" type="HBoxContainer" parent="HandHUD/CardViewport" unique_id=1278803724]
+unique_name_in_owner = true
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="AssistCardButton" type="Button" parent="HandHUD" unique_id=518020626]
+[node name="AssistCardButton" type="Button" parent="HandHUD/CardViewport" unique_id=518020626]
 layout_mode = 0
-offset_right = 8.0
-offset_bottom = 8.0
+offset_left = -76.0
+offset_top = 197.0
+offset_right = -68.0
+offset_bottom = 205.0
 
 [node name="SabotageLayer" type="Control" parent="." unique_id=399555107]
 anchors_preset = 0
