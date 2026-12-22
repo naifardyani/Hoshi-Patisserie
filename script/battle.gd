@@ -9,7 +9,7 @@ var queue : CustomerQueue
 
 var is_guarding: bool = false
 var assist_used: bool = false
-var active_deck_index: int = 0
+var active_deck_index: int = -1
 
 var _day: int = 1
 var is_player_turn: bool = true
@@ -34,13 +34,24 @@ func _on_card_activated(card: SkillCard) -> void:
 		return
 	var card_name: String = str(card.skill_data.get("name", ""))
 	print("Klik -> %s | %s" % [SkillDatabase.CardType.keys()[card.card_type], card_name])
-	
+	_close_deck()
 
 func _switch_deck(target: int) -> void:
-	if not is_player_turn or target == active_deck_index:
+	if not is_player_turn:
+		return
+	if target == active_deck_index:
+		_close_deck()
 		return
 	active_deck_index =  target
 	view.slide_to_deck(active_deck_index, true)
+
+func _close_deck() -> void:
+	active_deck_index = -1
+	view.close_all_decks()
+	
+func _unhandled_input(event: InputEvent) -> void:
+	if is_player_turn and active_deck_index != -1 and event.is_action_pressed("ui_cancel"):
+		_close_deck()
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -48,7 +59,7 @@ func _ready() -> void:
 	view.card_activated.connect(_on_card_activated)
 	
 	view. populate_decks(technique_skills, basic_skills, assist_skills)
-	view.slide_to_deck(active_deck_index, false)
+	view.close_all_decks()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

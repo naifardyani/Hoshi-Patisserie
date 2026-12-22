@@ -237,10 +237,11 @@ mouse_filter = 1
 
 [node name="DeckSwitcher" type="HBoxContainer" parent="HandHUD" unique_id=1042753339]
 layout_mode = 0
-offset_left = 297.0
-offset_top = 17.0
-offset_right = 383.0
-offset_bottom = 45.0
+offset_left = 117.0
+offset_top = -342.0
+offset_right = 364.0
+offset_bottom = -276.0
+alignment = 1
 
 [node name="PrevHint" type="Label" parent="HandHUD/DeckSwitcher" unique_id=1946197380]
 layout_mode = 2
@@ -248,14 +249,17 @@ layout_mode = 2
 [node name="TabTechniques" type="Button" parent="HandHUD/DeckSwitcher" unique_id=568525287]
 unique_name_in_owner = true
 layout_mode = 2
+text = "Techniques"
 
 [node name="TabAssist" type="Button" parent="HandHUD/DeckSwitcher" unique_id=1300083311]
 unique_name_in_owner = true
 layout_mode = 2
+text = "Assist"
 
 [node name="TabBasic" type="Button" parent="HandHUD/DeckSwitcher" unique_id=2124624660]
 unique_name_in_owner = true
 layout_mode = 2
+text = "Basic"
 
 [node name="NextHint" type="Label" parent="HandHUD/DeckSwitcher" unique_id=1750591101]
 layout_mode = 2
@@ -275,27 +279,27 @@ layout_mode = 1
 anchors_preset = -1
 anchor_right = 0.574
 anchor_bottom = 0.92300004
-offset_left = -21.0
-offset_top = 36.0
-offset_right = 54.567993
-offset_bottom = 7.0219727
+offset_left = 16.0
+offset_top = 58.0
+offset_right = -10.432007
+offset_bottom = 14.408997
 alignment = 1
 
 [node name="BasicDeck" type="HBoxContainer" parent="HandHUD/CardViewport" unique_id=1278803724]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 849.0
-offset_top = 103.0
-offset_right = 1161.0
-offset_bottom = 349.0
+offset_left = 753.0
+offset_top = 71.0
+offset_right = 1208.0
+offset_bottom = 308.0
 
 [node name="AssistDeck" type="HBoxContainer" parent="HandHUD/CardViewport" unique_id=1481309740]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 548.0
-offset_top = 167.0
-offset_right = 760.0
-offset_bottom = 344.0
+offset_left = 480.0
+offset_top = 109.0
+offset_right = 692.0
+offset_bottom = 345.0
 
 [node name="SabotageLayer" type="Control" parent="." unique_id=399555107]
 anchors_preset = 0

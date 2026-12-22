@@ -20,7 +20,7 @@ var card_type: SkillDatabase.CardType =  SkillDatabase.CardType.TECHNIQUE
 func _animate_scale(target_scale: float) -> void:
 	if _scale_tween and _scale_tween.is_valid():
 		_scale_tween.kill()
-	_scale_tween = create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_scale_tween = create_tween().set_ease(Tween.EASE_IN_OUT).set_ease(Tween.EASE_OUT)
 	_scale_tween.tween_property(self, "scale", Vector2.ONE * target_scale, 0.15)
 
 func _on_mouse_entered() -> void:
