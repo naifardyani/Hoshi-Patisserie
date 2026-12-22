@@ -4,10 +4,9 @@
 [ext_resource type="Texture2D" uid="uid://bcjgd8pi7uqhv" path="res://assets/battle/table_perspective.png" id="2_ffp3s"]
 [ext_resource type="PackedScene" uid="uid://ct5kggbl1a6jy" path="res://scene/skill_card.tscn" id="2_soyo5"]
 [ext_resource type="Script" uid="uid://bm5l1lf2agayd" path="res://script/battle_view.gd" id="3_0okv5"]
+[ext_resource type="Texture2D" uid="uid://bdux6k0vvrj1t" path="res://assets/battle/Customer Dummy.png" id="4_ebedk"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_40db7"]
-
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_ffp3s"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_0iwki"]
 
@@ -58,11 +57,12 @@ offset_bottom = 387.0
 [node name="CustomerPortrait" type="TextureRect" parent="ParallaxRig/CustomerArea" unique_id=1324042472]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 511.0
-offset_top = 86.0
-offset_right = 829.0
-offset_bottom = 343.0
-texture = SubResource("PlaceholderTexture2D_ffp3s")
+offset_left = 569.0
+offset_top = 153.0
+offset_right = 759.0
+offset_bottom = 480.0
+texture = ExtResource("4_ebedk")
+stretch_mode = 2
 
 [node name="ReactionBubble" type="PanelContainer" parent="ParallaxRig/CustomerArea" unique_id=794969506]
 layout_mode = 1
@@ -73,6 +73,7 @@ offset_right = 475.0
 offset_bottom = 189.0
 
 [node name="ReactionLabel" type="Label" parent="ParallaxRig/CustomerArea/ReactionBubble" unique_id=653613523]
+unique_name_in_owner = true
 layout_mode = 2
 text = "Woww! It's delicious!"
 
@@ -93,6 +94,7 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="CravingLocksRow" type="HBoxContainer" parent="ParallaxRig/CustomerArea/CustomerInfoPanel/InfoVBox" unique_id=481222487]
+unique_name_in_owner = true
 layout_mode = 2
 
 [node name="Craving1" type="PanelContainer" parent="ParallaxRig/CustomerArea/CustomerInfoPanel/InfoVBox/CravingLocksRow" unique_id=1217375816]
@@ -145,6 +147,7 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="LastFlavorLabel" type="Label" parent="ParallaxRig/CounterLayer/PlatingBoard/BoardVBox/TopRow/LastFlavorBadge" unique_id=1059570519]
+unique_name_in_owner = true
 layout_mode = 2
 
 [node name="StatusPanel" type="PanelContainer" parent="ParallaxRig/CounterLayer" unique_id=1685356095]
@@ -161,9 +164,11 @@ propagate_maximum_size = false
 layout_mode = 2
 
 [node name="HPBar" type="ProgressBar" parent="ParallaxRig/CounterLayer/StatusPanel/StatusVBox" unique_id=32142526]
+unique_name_in_owner = true
 layout_mode = 2
 
 [node name="HPLabel" type="Label" parent="ParallaxRig/CounterLayer/StatusPanel/StatusVBox/HPBar" unique_id=2126581192]
+unique_name_in_owner = true
 layout_mode = 0
 offset_left = 123.0
 offset_top = 153.0
@@ -171,24 +176,27 @@ offset_right = 295.0
 offset_bottom = 176.0
 
 [node name="SPBar" type="ProgressBar" parent="ParallaxRig/CounterLayer/StatusPanel/StatusVBox" unique_id=735863621]
+unique_name_in_owner = true
 layout_mode = 2
 
 [node name="SPLabel" type="Label" parent="ParallaxRig/CounterLayer/StatusPanel/StatusVBox/SPBar" unique_id=480091853]
+unique_name_in_owner = true
 layout_mode = 0
 offset_top = 31.0
 offset_right = 40.0
 offset_bottom = 54.0
 
 [node name="TurnLabel" type="Label" parent="ParallaxRig/CounterLayer/StatusPanel/StatusVBox" unique_id=698446822]
+unique_name_in_owner = true
 layout_mode = 2
 text = "Turn [No]/7"
 
 [node name="FinisherButton" type="Button" parent="ParallaxRig/CounterLayer" unique_id=1028517694]
 layout_mode = 0
-offset_left = 445.0
-offset_top = 433.0
-offset_right = 817.0
-offset_bottom = 585.0
+offset_left = 918.0
+offset_top = 476.0
+offset_right = 1178.0
+offset_bottom = 552.0
 
 [node name="TopBar" type="Control" parent="." unique_id=333537982]
 unique_name_in_owner = true
@@ -208,6 +216,7 @@ layout_mode = 2
 text = "Monday, 1 Dec"
 
 [node name="SatisfactionBar" type="ProgressBar" parent="TopBar" unique_id=1420387549]
+unique_name_in_owner = true
 layout_mode = 0
 offset_left = 441.0
 offset_top = 17.0
@@ -215,6 +224,7 @@ offset_right = 780.0
 offset_bottom = 44.0
 
 [node name="SatisfactionLabel" type="Label" parent="TopBar/SatisfactionBar" unique_id=1487015059]
+unique_name_in_owner = true
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 23.0

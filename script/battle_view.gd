@@ -17,6 +17,17 @@ signal deck_switch_requested(deck_index: int)
 @onready var tab_assist: Button = %TabAssist
 @onready var tab_basic: Button = %TabBasic
 
+@onready var hp_bar: ProgressBar = %HPBar
+@onready var hp_label: Label = %HPLabel
+@onready var sp_bar: ProgressBar = %SPBar
+@onready var sp_label: Label = %SPLabel
+@onready var satisfaction_bar: ProgressBar = %SatisfactionBar
+@onready var satisfaction_label: Label = %SatisfactionLabel
+@onready var turn_label: Label = %TurnLabel
+@onready var last_flavor_label: Label = %LastFlavorLabel
+@onready var reaction_label: Label = %ReactionLabel
+@onready var craving_lock_row: HBoxContainer = %CravingLocksRow
+
 var _deck: Array[HBoxContainer] = []
 var _tabs: Array[Button] = []
 var _current_deck_index : int = -1
@@ -30,6 +41,7 @@ var _camera_tween: Tween
 var technique_skills: Array[Dictionary] =  SkillDatabase.get_equipped_technique()
 var basic_skills: Array[Dictionary] =  SkillDatabase.get_basic_actions()
 
+# AFTER THIS ALL ABT CARDS UI/UX BEHAVIOUR
 func _spawn_deck(container: HBoxContainer, skills: Array[Dictionary], card_type: SkillDatabase.CardType) -> void:
 	for child: Node in container.get_children():
 		child.queue_free()
@@ -117,6 +129,12 @@ func close_all_decks() -> void:
 		_deck[i].visible = false
 		_deck[i].position.x = _deck_home_x[i]
 	_update_tab_visual(-1)
+	
+# AFTER THIS ALL ABT HUD
+func update_stats(stats: BattleStats) -> void:
+	if hp_bar != null:
+		hp_bar.max_value = stats.max_hp
+	
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
