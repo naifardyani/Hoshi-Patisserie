@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dr8e4ej4p6xkr" path="res://script/battle.gd" id="1_afp2b"]
 [ext_resource type="Texture2D" uid="uid://bcjgd8pi7uqhv" path="res://assets/battle/table_perspective.png" id="2_ffp3s"]
 [ext_resource type="PackedScene" uid="uid://ct5kggbl1a6jy" path="res://scene/skill_card.tscn" id="2_soyo5"]
+[ext_resource type="Script" uid="uid://bm5l1lf2agayd" path="res://script/battle_view.gd" id="3_0okv5"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_40db7"]
 
@@ -19,6 +20,10 @@ offset_top = -493.20004
 offset_right = -640.0
 offset_bottom = -720.0
 script = ExtResource("1_afp2b")
+
+[node name="BattleView" type="Node" parent="." unique_id=1135069944]
+unique_name_in_owner = true
+script = ExtResource("3_0okv5")
 skill_card_scene = ExtResource("2_soyo5")
 
 [node name="ParallaxRig" type="Parallax2D" parent="." unique_id=1676591861]
@@ -98,43 +103,6 @@ layout_mode = 2
 
 [node name="Craving3" type="PanelContainer" parent="ParallaxRig/CustomerArea/CustomerInfoPanel/InfoVBox/CravingLocksRow" unique_id=2128559582]
 layout_mode = 2
-
-[node name="TopBar" type="Control" parent="ParallaxRig" unique_id=333537982]
-unique_name_in_owner = true
-layout_mode = 3
-anchors_preset = 0
-offset_right = 1274.0
-offset_bottom = 91.0
-
-[node name="CalendarPanel" type="PanelContainer" parent="ParallaxRig/TopBar" unique_id=1352706219]
-layout_mode = 0
-offset_left = 31.0
-offset_top = 13.0
-offset_right = 71.0
-offset_bottom = 53.0
-
-[node name="DayHeaderLabel" type="Label" parent="ParallaxRig/TopBar/CalendarPanel" unique_id=693361016]
-layout_mode = 2
-text = "Monday, 1 Dec"
-
-[node name="SatisfactionBar" type="ProgressBar" parent="ParallaxRig/TopBar" unique_id=1420387549]
-layout_mode = 0
-offset_left = 441.0
-offset_top = 17.0
-offset_right = 780.0
-offset_bottom = 44.0
-
-[node name="SatisfactionLabel" type="Label" parent="ParallaxRig/TopBar/SatisfactionBar" unique_id=1487015059]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
-
-[node name="CustomerQueueRow" type="HBoxContainer" parent="ParallaxRig/TopBar" unique_id=399847721]
-layout_mode = 0
-offset_left = 966.0
-offset_top = 14.0
-offset_right = 1006.0
-offset_bottom = 54.0
 
 [node name="CounterLayer" type="Control" parent="ParallaxRig" unique_id=112445680]
 unique_name_in_owner = true
@@ -222,6 +190,42 @@ offset_top = 433.0
 offset_right = 817.0
 offset_bottom = 585.0
 
+[node name="TopBar" type="Control" parent="." unique_id=333537982]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_right = 1274.0
+offset_bottom = 91.0
+
+[node name="CalendarPanel" type="PanelContainer" parent="TopBar" unique_id=1352706219]
+layout_mode = 0
+offset_left = 31.0
+offset_top = 13.0
+offset_right = 71.0
+offset_bottom = 53.0
+
+[node name="DayHeaderLabel" type="Label" parent="TopBar/CalendarPanel" unique_id=693361016]
+layout_mode = 2
+text = "Monday, 1 Dec"
+
+[node name="SatisfactionBar" type="ProgressBar" parent="TopBar" unique_id=1420387549]
+layout_mode = 0
+offset_left = 441.0
+offset_top = 17.0
+offset_right = 780.0
+offset_bottom = 44.0
+
+[node name="SatisfactionLabel" type="Label" parent="TopBar/SatisfactionBar" unique_id=1487015059]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="CustomerQueueRow" type="HBoxContainer" parent="TopBar" unique_id=399847721]
+layout_mode = 0
+offset_left = 966.0
+offset_top = 14.0
+offset_right = 1006.0
+offset_bottom = 54.0
+
 [node name="HandHUD" type="Control" parent="." unique_id=1002841666]
 unique_name_in_owner = true
 anchors_preset = 0
@@ -230,22 +234,6 @@ offset_top = 615.0
 offset_right = 1265.0
 offset_bottom = 1092.0
 mouse_filter = 1
-
-[node name="SkillInfoBanner" type="PanelContainer" parent="HandHUD" unique_id=380362509]
-layout_mode = 0
-offset_left = 264.0
-offset_top = 9.0
-offset_right = 369.0
-offset_bottom = 123.0
-
-[node name="SkillTitleLabel" type="Label" parent="HandHUD/SkillInfoBanner" unique_id=1478336190]
-layout_mode = 2
-
-[node name="SkillDescLabel" type="Label" parent="HandHUD/SkillInfoBanner" unique_id=886032459]
-layout_mode = 2
-
-[node name="ClashWarningLabel" type="Label" parent="HandHUD/SkillInfoBanner" unique_id=1867809561]
-layout_mode = 2
 
 [node name="DeckSwitcher" type="HBoxContainer" parent="HandHUD" unique_id=1042753339]
 layout_mode = 0
@@ -258,18 +246,25 @@ offset_bottom = 40.0
 layout_mode = 2
 
 [node name="TabTechniques" type="Button" parent="HandHUD/DeckSwitcher" unique_id=568525287]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="TabAssist" type="Button" parent="HandHUD/DeckSwitcher" unique_id=1300083311]
+unique_name_in_owner = true
 layout_mode = 2
 
 [node name="TabBasic" type="Button" parent="HandHUD/DeckSwitcher" unique_id=2124624660]
+unique_name_in_owner = true
 layout_mode = 2
 
 [node name="NextHint" type="Label" parent="HandHUD/DeckSwitcher" unique_id=1750591101]
 layout_mode = 2
 
 [node name="CardViewport" type="Control" parent="HandHUD" unique_id=1101656391]
+unique_name_in_owner = true
 anchors_preset = 0
 offset_left = 76.0
-offset_top = -203.0
+offset_top = -228.0
 offset_right = 1244.0
 offset_bottom = 89.0
 
@@ -280,9 +275,9 @@ layout_mode = 1
 anchors_preset = -1
 anchor_right = 0.574
 anchor_bottom = 0.92300004
-offset_left = 65.0
+offset_left = -16.0
 offset_top = 42.0
-offset_right = 72.56799
+offset_right = 545.568
 offset_bottom = 13.021973
 alignment = 1
 
@@ -292,7 +287,8 @@ layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="AssistCardButton" type="Button" parent="HandHUD/CardViewport" unique_id=518020626]
+[node name="AssistDeck" type="HBoxContainer" parent="HandHUD/CardViewport" unique_id=1481309740]
+unique_name_in_owner = true
 layout_mode = 0
 offset_left = -76.0
 offset_top = 197.0

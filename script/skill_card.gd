@@ -15,6 +15,7 @@ signal card_activated(card: SkillCard)
 var skill_data: Dictionary = {}
 var is_technique: bool = true
 var _scale_tween: Tween
+var card_type: SkillDatabase.CardType =  SkillDatabase.CardType.TECHNIQUE
 
 func _animate_scale(target_scale: float) -> void:
 	if _scale_tween and _scale_tween.is_valid():
@@ -53,17 +54,28 @@ func _ready() -> void:
 	focus_exited.connect(_on_focus_excited)
 	pressed.connect(_on_pressed)
 
-func setup(data: Dictionary, technique: bool) -> void:
+func setup(data: Dictionary, technique: bool, type: int = -1) -> void:
 	skill_data = data
 	is_technique = technique
 	
+	if type >= 0:
+		card_type =  type as SkillDatabase.CardType
+	else:
+		card_type =  SkillDatabase.CardType.BASIC
+	
 	card_title_label.text = str(data.get("name", ""))
 	
-	tag_header.visible = is_technique
-	if is_technique:
-		var tag: String = data.get("tag", "")
+	if card_type == SkillDatabase.CardType.TECHNIQUE:
+		tag_header.visible = true
+		var tag: String = str(data.get("tag", ""))
 		tag_label.text = "[%s]" % tag
 		tag_header.self_modulate = SkillDatabase.FLAVORS_COLORS.get(tag, Color.WHITE_SMOKE)
 		cost_badge.text = "-%d SP" % int(data.get("sp", 0))
+	elif card_type == SkillDatabase.CardType.ASSIST:
+		tag_header.visible = true
+		tag_label.text = "[%s]" % str(data.get("tag", "ASSIST"))
+		tag_header.self_modulate = SkillDatabase.FLAVORS_COLORS.get("ASSIST", Color("#0b7285"))
+		cost_badge.text = str(data.get("badge", "1x / NIGHT"))
 	else:
+		tag_header.visible = false
 		cost_badge.text = str(data.get("badge", ""))

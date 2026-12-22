@@ -1,6 +1,12 @@
 class_name SkillDatabase
 extends RefCounted
 
+enum CardType {
+		TECHNIQUE,
+		BASIC,
+		ASSIST
+}
+
 const OPPOSITE_FLAVORS: Dictionary = {
 	"WARM": "CHILLED",
 	"CHILLED": "WARM",
@@ -92,6 +98,17 @@ const BASIC_ACTIONS: Array[Dictionary] = [
 }
 ]
 
+const ASSIST_CARD: Array[Dictionary] = [
+{
+	"id": "neutraling",
+	"name": "Neutral Syrup",
+	"tag": "Assist",
+	"sp": 0,
+	"badge": "1x/Night",
+	"desc": "Reset last flavor to [NEUTRAL]"
+}
+]
+
 #ambil 4 skill ajah buat day 1-6 yg milih
 static func get_equipped_technique() -> Array[Dictionary]:
 	var equipped: Array[Dictionary] = []
@@ -112,6 +129,12 @@ static func get_basic_actions() -> Array[Dictionary]:
 	for item: Dictionary in BASIC_ACTIONS:
 		basics.append(item.duplicate())
 	return basics
+	
+static func get_assist_cards(index: int = 0) -> Array[Dictionary]:
+	var assist: Array[Dictionary] = []
+	if index >= 0 and  index < ASSIST_CARD.size():
+		assist.append(ASSIST_CARD[index].duplicate())
+	return assist
 	
 static func is_flavor_clash(last_tag: String, next_tag: String) -> bool:
 	var opposite: String = str(OPPOSITE_FLAVORS.get(last_tag, ""))
