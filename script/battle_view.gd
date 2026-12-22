@@ -7,6 +7,7 @@ extends Node
 signal card_focused(card: SkillCard)
 signal card_activated(card: SkillCard)
 signal deck_switch_requested(deck_index: int)
+signal finisher_pressed
 
 @onready var card_viewport: Control = %CardViewport
 @onready var technique_deck: HBoxContainer = %TechniqueDeck
@@ -27,6 +28,7 @@ signal deck_switch_requested(deck_index: int)
 @onready var last_flavor_label: Label = %LastFlavorLabel
 @onready var reaction_label: Label = %ReactionLabel
 @onready var craving_lock_row: HBoxContainer = %CravingLocksRow
+@onready var finisher_button: Button = %FinisherButton
 
 var _deck: Array[HBoxContainer] = []
 var _tabs: Array[Button] = []
@@ -132,9 +134,60 @@ func close_all_decks() -> void:
 	
 # AFTER THIS ALL ABT HUD
 func update_stats(stats: BattleStats) -> void:
-	if hp_bar != null:
-		hp_bar.max_value = stats.max_hp
+	hp_bar.max_value = stats.max_hp
+	hp_bar.value = stats.hp
+	hp_label.text = "%d / %d HP" %[stats.hp, stats.max_hp]
+	sp_bar.max_value = stats.max_sp
+	sp_bar.value = stats.sp
+	sp_label.text = "%d / %d SP" %[stats.sp, stats.max_sp]
+	satisfaction_bar.max_value = stats.max_satisfaction
+	satisfaction_bar.value = stats.satisfaction
+	satisfaction_label.text = "%d" %stats.satisfaction
+	turn_label.text = "TURN: %d / %d" %[stats.current_turn, stats.max_turn]
+
+func set_last_flavor(flavor: String) -> void:
+	last_flavor_label.text = "LAST FLAVOR: %s" %flavor 
+
+func set_reaction(reaction: String) -> void:
+	reaction_label.text = reaction
+
+func set_finisher_enabled(enabled: bool) -> void:
+	finisher_button.disabled = not enabled
 	
+func render_locks(locks: Array[Dictionary]) -> void:
+	#create panel child for each craving so it can be dynamic 
+	while craving_lock_row.get_child_count() < locks.size():
+		var new_panel: PanelContainer = PanelContainer.new()
+		var new_lbl: Label = Label.new()
+		new_lbl.name = "LockLabel"
+		new_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		new_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		new_panel.add_child(new_lbl)
+		craving_lock_row.add_child(new_panel)
+	
+	for i: int in range(craving_lock_row.get_child_count()):
+		var panel: Control = craving_lock_row.get_child(i) as Control
+		if i >=  locks.size():
+			panel.visible = false
+			continue
+		panel.visible = true
+		var lock: Dictionary = locks[i]
+		var tag: String = str(lock.get("tag", ""))
+		var broken: bool = bool(lock.get("broken", false))
+		
+		var lbl: Label = panel.get_node("LockLabel") as Label
+		for child: Node in panel.get_children():
+			if child is Label:
+				lbl = child as Label
+				break
+		
+		lbl = Label.new()
+		lbl.name = "LockLabel"
+		lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		panel.add_child(lbl)
+
+		lbl.text = "✔ [%s]" % tag if broken else "[%s]" % tag
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -153,5 +206,6 @@ func _ready() -> void:
 	tab_technique.pressed.connect(func() -> void:  deck_switch_requested.emit(SkillDatabase.CardType.TECHNIQUE))
 	tab_basic.pressed.connect(func() -> void:  deck_switch_requested.emit(SkillDatabase.CardType.BASIC))
 	tab_assist.pressed.connect(func() -> void:  deck_switch_requested.emit(SkillDatabase.CardType.ASSIST))
+	finisher_button.pressed.connect(func() -> void: finisher_pressed.emit())
 	
 	close_all_decks()

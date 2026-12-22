@@ -23,12 +23,25 @@ var craving_locks: Array[Dictionary] = [
 	{"tag": "FUDGY", "broken": false}
 ]
 
-
 #take data skill from skill_database.gd
 var technique_skills: Array[Dictionary] =  SkillDatabase.get_equipped_technique()
 var basic_skills: Array[Dictionary] =  SkillDatabase.get_basic_actions()
 var assist_skills: Array[Dictionary] =  SkillDatabase.get_assist_cards() 
 
+#ALL ABT MAIN BATTLE LOGIC
+func _start_battle() -> void:
+	stats = BattleStats.new()
+	add_child(stats)
+	
+	var night_data: Dictionary = NightDatabase.get_night(_day)
+
+func _refresh_ui() -> void:
+	view.update_stats(stats)
+	view.set_last_flavor(last_flavor)
+	view.render_locks(queue.locks)
+	view.set_finisher_enabled(is_player_turn and not _battle_over and not _is_serving and queue.all_lock_broken())
+
+#ALL ABT CARDS BEHAVIOUR
 func _on_card_activated(card: SkillCard) -> void:
 	if not is_player_turn:
 		return
@@ -60,7 +73,3 @@ func _ready() -> void:
 	
 	view. populate_decks(technique_skills, basic_skills, assist_skills)
 	view.close_all_decks()
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass

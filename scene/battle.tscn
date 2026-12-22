@@ -192,6 +192,7 @@ layout_mode = 2
 text = "Turn [No]/7"
 
 [node name="FinisherButton" type="Button" parent="ParallaxRig/CounterLayer" unique_id=1028517694]
+unique_name_in_owner = true
 layout_mode = 0
 offset_left = 918.0
 offset_top = 476.0
