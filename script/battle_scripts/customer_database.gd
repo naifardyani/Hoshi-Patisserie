@@ -58,7 +58,7 @@ const CHARACTERS: Dictionary ={
 		},
 		"day_overrides": {
 			2: {
-				"greeting": "Hi! I am the flower owner shop across this station. I heard from Mr.Kuro your pastry is amazing. Any recommendation?"
+				"greeting": "Hi! It's me. I heard from Mr.Kuro your pastry is amazing. Any recommendation?"
 			},
 			7: {
 				"greeting": "Look how crowded the platfrom is! Everyone is cheering for you!"
@@ -67,81 +67,81 @@ const CHARACTERS: Dictionary ={
 	},
 	"cat-critic": {
 		"name": "Travelling Food Critic",
-		"desc": "Sharp-eyed cat with a giant spoon",
+		"desc": "Sharp-eyed cat with a giant spoon. Acts strict and seems to have knowledge of a 4th wall beyond this world.",
 		"reactions" : {
-			"greeting:": "",
-			"lock_break": "",
-			"one_more_limit": "",
-			"all_locks_broken": "",
-			"stack": "",
-			"clash": "",
-			"basic_sp": "",
-			"basic_guard": "t",
-			"basic_heal": "",
-			"assist": "",
-			"turn_wait": "",
-			"turn_wait_guarded": "",
-			"no_sp": "",
-			"served": "",
-			"lose_hp": "",
-			"lose_turn": ""
+			"greeting:": "I'm back. Convince me this stop is worth my time",
+			"lock_break": "Oh? Passable. Better than I expected",
+			"one_more_limit": "Fast paws. I see you understand how this game works",
+			"all_locks_broken": "OMGGG! Just plate it already!",
+			"stack": "Safe but not that smart. I suggest you learn more about craving locks",
+			"clash": "Tch. Amateur mistakes. Learn more about the rules from the menu on your right",
+			"basic_sp": "More whisking? Don't stall too long",
+			"basic_guard": "Bracing for critique? You're self aware",
+			"basic_heal": "Tea mid-shift? Fine, composure matters anyway",
+			"assist": "Hiding a misstep? or a part of strategy?",
+			"turn_wait": "Hello, person behind the screen? Stop hovering, I'm bored.",
+			"turn_wait_guarded": "Hmph. You're tough.",
+			"no_sp": "Out of energy already? Pace yourself",
+			"served": "...Don't look so smug. I'm writing 5 stars",
+			"lose_hp": "That's it? Next time, keep your cool",
+			"lose_turn": "Turn's up! Skill issue lol :P "
 		},
 		"day_overrides": {
 			3: {
-				"greeting": ""
+				"greeting": "Rumor says a tiny station stall is outshining downtown bakeries. Prove it."
 			},
 			7: {
-				"greeting": ""
+				"greeting": "This patisserie becomes important somehow. Must be nice being the developer's favorite child"
 			}
 		}
 	},
 	"bear_mayor" : {
-		"name": "Town's Mayor",
-		"desc": "This towns mayor",
+		"name": "Mayor Kumari",
+		"desc": "Stern official weighing whether to shut the night station down for good.",
 		"reactions" : {
-			"greeting:": "",
-			"lock_break": "",
-			"one_more_limit": "",
-			"all_locks_broken": "",
-			"stack": "",
-			"clash": "",
-			"basic_sp": "",
-			"basic_guard": "t",
-			"basic_heal": "",
-			"assist": "",
-			"turn_wait": "",
-			"turn_wait_guarded": "",
-			"no_sp": "",
-			"served": "",
-			"lose_hp": "",
-			"lose_turn": ""
+			"greeting:": "I am here to inspect whether this night station warrants staying open",
+			"lock_break": "Hmmm...That aroma  carries farther than my ledger suggested",
+			"one_more_limit": "Quite the display of skill. Impressive",
+			"all_locks_broken": "Well then. Present your final case on that plate",
+			"stack": "Adequate technique. You may continue",
+			"clash": "Disjointed! That is exactly what worries the council",
+			"basic_sp": "Measured preparation. I can respect that",
+			"basic_guard": "Good. Steadying yourself is important in diplomation",
+			"basic_heal": "A pause? ...Wiser than rushing",
+			"assist": "You're clever. Proceed",
+			"turn_wait": "Time and taxpayers wait for no one",
+			"turn_wait_guarded": "Steadyness is good, but you have to hurry",
+			"no_sp": "Lacking supplies? Manage your resources",
+			"served": "...Magnificent! Look at this crowd! I'll considering keep opening the station",
+			"lose_hp": "Order lost. I fear my decision is made",
+			"lose_turn": "The inspection window has closed"
 		}
 	},
 	"default_male" : {
 		"name": "Tired Office Worker",
-		"desc": "Random guy",
+		"desc": "Random average guy",
 		"reactions" : {
-			"greeting:": "",
-			"lock_break": "",
-			"one_more_limit": "",
-			"all_locks_broken": "",
-			"stack": "",
-			"clash": "",
-			"basic_sp": "",
-			"basic_guard": "t",
-			"basic_heal": "",
-			"assist": "",
-			"turn_wait": "",
-			"turn_wait_guarded": "",
-			"no_sp": "",
-			"served": "",
-			"lose_hp": "",
-			"lose_turn": ""
+			"greeting:": ["Long day at the office. Got anything good?", "Man, I missed previous train...I HATE OVERTIME T_T"],
+			"lock_break": "Whoa, that actually woke me right up!",
+			"one_more_limit": "Dang, you're moving fast back there",
+			"all_locks_broken": "Oh man, that looks ready to eat!",
+			"stack": "Sounds good to me",
+			"clash": "Uh...is it supposed to taste like that?",
+			"basic_sp": "No rush. I've got a couple minutes",
+			"basic_guard": "Hey, am I too harsh on you?",
+			"basic_heal": "Seems like a good tea, give me some?",
+			"assist": "Ooh? saving the batch? Nice save",
+			"turn_wait": "I want to go home asap...",
+			"turn_wait_guarded": "Haha, steady hands! Respect.",
+			"no_sp": "Low on energy? Same here ( - ⌓ - )",
+			"served": "Thanks a ton!",
+			"lose_hp": "Take a break, bro. You look beat",
+			"lose_turn": "Shoot, there's my train! Maybe tomorrow!"
 		}
 	},
 	"default_female" : {
-		"name": "Excited Young Girl",
-		"desc": "Random girl",
+		"name": "Evening Passenger",
+		"desc": "Random average girl.",
 		"reactions" : {
 			"greeting:": "",
 			"lock_break": "",
