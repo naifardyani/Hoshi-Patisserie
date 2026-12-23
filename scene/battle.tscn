@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://b62s35kuoreic"]
 
-[ext_resource type="Script" uid="uid://dr8e4ej4p6xkr" path="res://script/battle.gd" id="1_afp2b"]
+[ext_resource type="Script" uid="uid://dr8e4ej4p6xkr" path="res://script/battle_scripts/battle.gd" id="1_0okv5"]
+[ext_resource type="Script" uid="uid://bm5l1lf2agayd" path="res://script/battle_scripts/battle_view.gd" id="2_ebedk"]
 [ext_resource type="Texture2D" uid="uid://bcjgd8pi7uqhv" path="res://assets/battle/table_perspective.png" id="2_ffp3s"]
 [ext_resource type="PackedScene" uid="uid://ct5kggbl1a6jy" path="res://scene/skill_card.tscn" id="2_soyo5"]
-[ext_resource type="Script" uid="uid://bm5l1lf2agayd" path="res://script/battle_view.gd" id="3_0okv5"]
 [ext_resource type="Texture2D" uid="uid://bdux6k0vvrj1t" path="res://assets/battle/Customer Dummy.png" id="4_ebedk"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_40db7"]
@@ -18,11 +18,11 @@ anchor_bottom = 1.0
 offset_top = -493.20004
 offset_right = -640.0
 offset_bottom = -720.0
-script = ExtResource("1_afp2b")
+script = ExtResource("1_0okv5")
 
 [node name="BattleView" type="Node" parent="." unique_id=1135069944]
 unique_name_in_owner = true
-script = ExtResource("3_0okv5")
+script = ExtResource("2_ebedk")
 skill_card_scene = ExtResource("2_soyo5")
 
 [node name="ParallaxRig" type="Parallax2D" parent="." unique_id=1676591861]
