@@ -30,6 +30,14 @@ signal finisher_pressed
 @onready var craving_lock_row: HBoxContainer = %CravingLocksRow
 @onready var finisher_button: Button = %FinisherButton
 
+@onready var customer_portrait: TextureButton = %CustomerPortrait
+@onready var collapsible_button: Button = %CollapseButton
+
+@onready var customer_info_panel: PanelContainer = %CustomerInfoPanel2
+@onready var customer_name_label: Label = %CustomerNameLabel
+@onready var customer_desc_label: Label = %CustomerDescLabel
+
+
 var _deck: Array[HBoxContainer] = []
 var _tabs: Array[Button] = []
 var _current_deck_index : int = -1
@@ -38,6 +46,8 @@ var _deck_home_x: Array[float]
 var _slide_distance: float = 700.0
 
 var _camera_tween: Tween
+
+var _is_info_open: bool = true
 
 #take data skill from skill_database.gd
 var technique_skills: Array[Dictionary] =  SkillDatabase.get_equipped_technique()

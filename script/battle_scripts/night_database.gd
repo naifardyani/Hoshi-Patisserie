@@ -4,45 +4,45 @@ class_name NightDatabase
 
 const NIGHT: Dictionary = {
 	1: {"turn_limit" : 7,  "customer" : [
-		{"name": "Customer 1", "desc": "Lorem ipsum dolor sit amet1", "greetings": "Hi. This is my first time here. Have any speciality?", "locks": ["WARM", "CRISP", "CHILLED"]},
-		{"name": "Customer 2", "desc": "Lorem ipsum dolor sit amet2", "greetings": "Greetings2", "locks": ["CHILLED", "BITTER"]},
-		{"name": "Customer 3", "desc": "Lorem ipsum dolor sit amet3", "greetings": "Greetings3", "locks": ["SWEET", "FUDGY"]},	
+		{"id": "station_head", "locks": ["WARM", "CRISP", "CHILLED"]},
+		{"id": "default_male", "locks": ["SWEET", "WARM", "BITTER"]},
+		{"id": "developer", "locks": ["BITTER", "FUDGY", "CHILLED"]}
 	]
 		},
 	2: {"turn_limit" : 7,  "customer" : [
-		{"name": "Customer 1", "desc": "Lorem ipsum dolor sit amet1", "greetings": "Hi. This is my first time here. Have any speciality?", "locks": ["WARM", "CRISP"]},
-		{"name": "Customer 2", "desc": "Lorem ipsum dolor sit amet2", "greetings": "Greetings2", "locks": ["CHILLED", "BITTER"]},
-		{"name": "Customer 3", "desc": "Lorem ipsum dolor sit amet3", "greetings": "Greetings3", "locks": ["SWEET", "FUDGY"]},	
+		{"id": "station_head", "locks": ["WARM", "CRISP", "CHILLED"]},
+		{"id": "default_male", "locks": ["SWEET", "WARM", "BITTER"]},
+		{"id": "developer", "locks": ["BITTER", "FUDGY", "CHILLED"]}
 	]
 		},
 	3: {"turn_limit" : 7,  "customer" : [
-		{"name": "Customer 1", "desc": "Lorem ipsum dolor sit amet1", "greetings": "Hi. This is my first time here. Have any speciality?", "locks": ["WARM", "CRISP"]},
-		{"name": "Customer 2", "desc": "Lorem ipsum dolor sit amet2", "greetings": "Greetings2", "locks": ["CHILLED", "BITTER"]},
-		{"name": "Customer 3", "desc": "Lorem ipsum dolor sit amet3", "greetings": "Greetings3", "locks": ["SWEET", "FUDGY"]},	
+		{"id": "station_head", "locks": ["WARM", "CRISP", "CHILLED"]},
+		{"id": "default_male", "locks": ["SWEET", "WARM", "BITTER"]},
+		{"id": "developer", "locks": ["BITTER", "FUDGY", "CHILLED"]}
 	]
 		},
 	4: {"turn_limit" : 7,  "customer" : [
-		{"name": "Customer 1", "desc": "Lorem ipsum dolor sit amet1", "greetings": "Hi. This is my first time here. Have any speciality?", "locks": ["WARM", "CRISP"]},
-		{"name": "Customer 2", "desc": "Lorem ipsum dolor sit amet2", "greetings": "Greetings2", "locks": ["CHILLED", "BITTER"]},
-		{"name": "Customer 3", "desc": "Lorem ipsum dolor sit amet3", "greetings": "Greetings3", "locks": ["SWEET", "FUDGY"]},	
+		{"id": "station_head", "locks": ["WARM", "CRISP", "CHILLED"]},
+		{"id": "default_male", "locks": ["SWEET", "WARM", "BITTER"]},
+		{"id": "developer", "locks": ["BITTER", "FUDGY", "CHILLED"]}
 	]
 		},
 	5: {"turn_limit" : 7,  "customer" : [
-		{"name": "Customer 1", "desc": "Lorem ipsum dolor sit amet1", "greetings": "Hi. This is my first time here. Have any speciality?", "locks": ["WARM", "CRISP"]},
-		{"name": "Customer 2", "desc": "Lorem ipsum dolor sit amet2", "greetings": "Greetings2", "locks": ["CHILLED", "BITTER"]},
-		{"name": "Customer 3", "desc": "Lorem ipsum dolor sit amet3", "greetings": "Greetings3", "locks": ["SWEET", "FUDGY"]},	
+		{"id": "station_head", "locks": ["WARM", "CRISP", "CHILLED"]},
+		{"id": "default_male", "locks": ["SWEET", "WARM", "BITTER"]},
+		{"id": "developer", "locks": ["BITTER", "FUDGY", "CHILLED"]}
 	]
 		},
 	6: {"turn_limit" : 7,  "customer" : [
-		{"name": "Customer 1", "desc": "Lorem ipsum dolor sit amet1", "greetings": "Hi. This is my first time here. Have any speciality?", "locks": ["WARM", "CRISP"]},
-		{"name": "Customer 2", "desc": "Lorem ipsum dolor sit amet2", "greetings": "Greetings2", "locks": ["CHILLED", "BITTER"]},
-		{"name": "Customer 3", "desc": "Lorem ipsum dolor sit amet3", "greetings": "Greetings3", "locks": ["SWEET", "FUDGY"]},	
+		{"id": "station_head", "locks": ["WARM", "CRISP", "CHILLED"]},
+		{"id": "default_male", "locks": ["SWEET", "WARM", "BITTER"]},
+		{"id": "developer", "locks": ["BITTER", "FUDGY", "CHILLED"]}
 	]
 		},
 	7: {"turn_limit" : 7,  "customer" : [
-		{"name": "Customer 1", "desc": "Lorem ipsum dolor sit amet1", "greetings": "Hi. This is my first time here. Have any speciality?", "locks": ["WARM", "CRISP"]},
-		{"name": "Customer 2", "desc": "Lorem ipsum dolor sit amet2", "greetings": "Greetings2", "locks": ["CHILLED", "BITTER"]},
-		{"name": "Customer 3", "desc": "Lorem ipsum dolor sit amet3", "greetings": "Greetings3", "locks": ["SWEET", "FUDGY"]},	
+		{"id": "station_head", "locks": ["WARM", "CRISP", "CHILLED"]},
+		{"id": "default_male", "locks": ["SWEET", "WARM", "BITTER"]},
+		{"id": "developer", "locks": ["BITTER", "FUDGY", "CHILLED"]}
 	]
 		}
 }

@@ -77,6 +77,7 @@ layout_mode = 2
 text = "Woww! It's delicious!"
 
 [node name="CustomerInfoPanel" type="PanelContainer" parent="ParallaxRig/CustomerArea" unique_id=1541395569]
+unique_name_in_owner = true
 layout_mode = 0
 offset_left = 862.0
 offset_top = 90.0
@@ -89,7 +90,12 @@ layout_mode = 2
 [node name="CollapseButton" type="Button" parent="ParallaxRig/CustomerArea/CustomerInfoPanel/InfoVBox" unique_id=53922112]
 layout_mode = 2
 
-[node name="DescLabel" type="Label" parent="ParallaxRig/CustomerArea/CustomerInfoPanel/InfoVBox" unique_id=1563447422]
+[node name="CustomerNameLabel" type="Label" parent="ParallaxRig/CustomerArea/CustomerInfoPanel/InfoVBox" unique_id=1725395229]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="CustomerDescLabel" type="Label" parent="ParallaxRig/CustomerArea/CustomerInfoPanel/InfoVBox" unique_id=1563447422]
+unique_name_in_owner = true
 layout_mode = 2
 
 [node name="CravingLocksRow" type="HBoxContainer" parent="ParallaxRig/CustomerArea/CustomerInfoPanel/InfoVBox" unique_id=481222487]

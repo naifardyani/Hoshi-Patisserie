@@ -6,7 +6,7 @@ const CHARACTERS: Dictionary ={
 		"name": "Station Head",
 		"desc": "A strict night-line raven in charge of this station. He looks scary, but maybe he has some soft spots?",
 		"reactions" : {
-			"greeting:": "Evening. The express will leave on schedule as always. Now, surprise me.",
+			"greeting": "Evening. The express will leave on schedule as always. Now, surprise me.",
 			"lock_break": "Precisely timed. Keep it up",
 			"one_more_limit": "Impressive tempo. Let's see what you made",
 			"all_locks_broken": "Deliciosoooooo! Ehem...i mean, Good job!",
@@ -39,7 +39,7 @@ const CHARACTERS: Dictionary ={
 		"name": "Flower Shop Owner",
 		"desc": "Gentle lop-eared bunny with a kind heart who hates watching you stress.",
 		"reactions" : {
-			"greeting:": "Oh, hello... The station felt kinda chilly, isn't it?",
+			"greeting": "Oh, hello... The station felt kinda chilly, isn't it?",
 			"lock_break": "That smells wonderful already",
 			"one_more_limit": "Take your time, okay? That was already so fast!",
 			"all_locks_broken": "Ah! My heart is fluttering...",
@@ -65,11 +65,11 @@ const CHARACTERS: Dictionary ={
 			}
 		}
 	},
-	"cat-critic": {
+	"cat_critic": {
 		"name": "Travelling Food Critic",
 		"desc": "Sharp-eyed cat with a giant spoon. Acts strict and seems to have knowledge of a 4th wall beyond this world.",
 		"reactions" : {
-			"greeting:": "I'm back. Convince me this stop is worth my time",
+			"greeting": "I'm back. Convince me this stop is worth my time",
 			"lock_break": "Oh? Passable. Better than I expected",
 			"one_more_limit": "Fast paws. I see you understand how this game works",
 			"all_locks_broken": "OMGGG! Just plate it already!",
@@ -88,7 +88,7 @@ const CHARACTERS: Dictionary ={
 		},
 		"day_overrides": {
 			3: {
-				"greeting": "Rumor says a tiny station stall is outshining downtown bakeries. Prove it."
+				"greeting": "Developer says this patisserie so good and she asked me to come. Prove it."
 			},
 			7: {
 				"greeting": "This patisserie becomes important somehow. Must be nice being the developer's favorite child"
@@ -99,7 +99,7 @@ const CHARACTERS: Dictionary ={
 		"name": "Mayor Kumari",
 		"desc": "Stern official weighing whether to shut the night station down for good.",
 		"reactions" : {
-			"greeting:": "I am here to inspect whether this night station warrants staying open",
+			"greeting": "I am here to inspect whether this night station warrants staying open",
 			"lock_break": "Hmmm...That aroma  carries farther than my ledger suggested",
 			"one_more_limit": "Quite the display of skill. Impressive",
 			"all_locks_broken": "Well then. Present your final case on that plate",
@@ -121,7 +121,7 @@ const CHARACTERS: Dictionary ={
 		"name": "Tired Office Worker",
 		"desc": "Random average guy",
 		"reactions" : {
-			"greeting:": ["Long day at the office. Got anything good?", "Man, I missed previous train...I HATE OVERTIME T_T"],
+			"greeting": ["Long day at the office. Got anything good?", "Man, I missed previous train...I HATE OVERTIME T_T"],
 			"lock_break": "Whoa, that actually woke me right up!",
 			"one_more_limit": "Dang, you're moving fast back there",
 			"all_locks_broken": "Oh man, that looks ready to eat!",
@@ -143,7 +143,32 @@ const CHARACTERS: Dictionary ={
 		"name": "Evening Passenger",
 		"desc": "Random average girl.",
 		"reactions" : {
-			"greeting:": "",
+			"greeting": [
+				"Ooh, this little stop is so cozy! Got something delicious tonight?",
+				"Just unwinding before my train~ Surprise me with something cute!"
+			],
+			"lock_break": "Ooh, yes!! That smells like pure comfort!",
+			"one_more_limit": "Whoa, smooth moves!",
+			"all_locks_broken": "Ready when you are!",
+			"stack": "Layering the vibes? I trust the process",
+			"clash": "Huh? That looks chaotic o_o",
+			"basic_sp": "The sound whisking is relaxing...",
+			"basic_guard": "You are doing great, I promise!",
+			"basic_heal": "Tea break! Seems so cozy",
+			"assist": "Oh, a plot twist?",
+			"turn_wait": "I'll listen to my playlist for now",
+			"turn_wait_guarded": "So calm and guarded. Love that energy!",
+			"no_sp": "Out of steam? Happens to the best of us!",
+			"served": "OMG, this made my whole week!! Definitely coming back ^^",
+			"lose_hp": "Hey, don't push yourself too hard, okay? Rest up!",
+			"lose_turn": "Aw, that's my train... save me a seat tomorrow, okay?"
+		}
+	},
+	"hs_student" : {
+		"name": "After School Regular",
+		"desc": "Random cheerful average girl.",
+		"reactions" : {
+			"greeting": "",
 			"lock_break": "",
 			"one_more_limit": "",
 			"all_locks_broken": "",
@@ -162,3 +187,33 @@ const CHARACTERS: Dictionary ={
 		}
 	}
 }
+
+static func get_character(character_id: String) -> Dictionary:
+	if CHARACTERS.has(character_id):
+		return CHARACTERS[character_id]
+	return CHARACTERS["default_male"]
+	
+static func get_display_name(character_id: String) -> String:
+	return str(get_character(character_id).get("name", "Customer"))
+
+static func get_display_desc(character_id: String) -> String:
+	return str(get_character(character_id).get("desc", ""))
+	
+static func _pick_line(entry: Variant) -> String:
+	if entry is Array:
+		var list: Array = entry as Array
+		return str(list.pick_random())
+	return str(entry)
+
+static func get_line(character_id:String, event_key: String, day: int) -> void:
+	var char_data: Dictionary = get_character(character_id)
+	
+	var overrides: Dictionary = char_data.get("day_overrides", {})
+	if overrides.has(day):
+		var day_lines: Dictionary = overrides[day]
+		if day_lines.has(event_key):
+			return _pick_line(day_lines[event_key])
+			
+	var reactions: Dictionary = char_data.get("reactions", {})
+	if reactions.has(event_key):
+			return _pick_line(reactions[event_key])
