@@ -10,6 +10,7 @@ var queue : CustomerQueue
 var is_guarding: bool = false
 var _guard_reduction: float = 0.0
 var assist_used: bool = false
+var one_more_used: bool = false
 var active_deck_index: int = -1
 
 var _day: int = 1
@@ -38,9 +39,10 @@ func _start_battle() -> void:
 	stats.reset_night(int(night_data.get("turn_limit", 7)))
 	
 	#[TESTING] : sec param control how much cus that night
-	queue = CustomerQueue.new(NightDatabase.get_customer_for_battle(_day, 1))
+	queue = CustomerQueue.new(NightDatabase.get_customer_for_battle(_day, -1))
 	
 	is_guarding = false
+	one_more_used = false
 	_guard_reduction = 0.0
 	assist_used = false
 	is_player_turn = true
@@ -80,8 +82,13 @@ func _use_technique(data: Dictionary) -> void:
 		_refresh_ui()
 		if queue.all_lock_broken():
 			_set_message("Craving hit: ALL LOCK BROKEN")
-		else:
+			return
+		if not one_more_used:
+			one_more_used = true
 			_set_message("Craving hit: 1 MORE")
+			return
+		_set_message("Craving Hit 1 MORE  limit reached")
+		_end_player_turn()
 		return
 		
 	stats.change_satisfaction(BattleConfig.STACK_SATISFACTION_BONUS)
@@ -107,13 +114,13 @@ func _use_basic(data: Dictionary) -> void:
 			_set_message('Steady hand')
 		"heal":
 			var hp_gain = int(data.get("effect_value", 0))
-			stats.change_sp(hp_gain)
+			stats.change_hp(hp_gain)
 			_set_message("Sip Chamomile")
 	
 	_refresh_ui()
 	_end_player_turn()
 	
-func _use_assist() -> void:
+func _use_assist(data: Dictionary) -> void:
 	if assist_used:
 		_set_message("Assist card used")
 		return
@@ -124,6 +131,24 @@ func _use_assist() -> void:
 	_refresh_ui()
 	_set_message("Assist Card active")
 	
+func _on_finisher_pressed() -> void:
+	if not is_player_turn or _battle_over or _is_serving or not queue.all_lock_broken():
+		return
+	
+	_is_serving = true
+	is_player_turn = false
+	_close_deck()
+	
+	stats.change_satisfaction(stats.max_satisfaction)
+	queue.mark_served()
+	_refresh_ui()
+	
+	if queue.all_served():
+		_battle_over = true
+		_set_message("WIN! ALL OUT SERVE")
+	_is_serving = false
+
+#Customer turn [LATER ADD MORE CUS ATTACK]
 func _end_player_turn() -> void:
 	is_player_turn = false
 	_refresh_ui()
@@ -182,9 +207,14 @@ func _set_message(text: String) -> void:
 func _on_card_activated(card: SkillCard) -> void:
 	if not is_player_turn:
 		return
-	var card_name: String = str(card.skill_data.get("name", ""))
-	print("Klik -> %s | %s" % [SkillDatabase.CardType.keys()[card.card_type], card_name])
-	_close_deck()
+	
+	match card.card_type:
+		SkillDatabase.CardType.TECHNIQUE:
+			_use_technique(card.skill_data)
+		SkillDatabase.CardType.BASIC:
+			_use_basic(card.skill_data)
+		SkillDatabase.CardType.ASSIST:
+			_use_assist(card.skill_data)
 
 func _switch_deck(target: int) -> void:
 	if not is_player_turn:
@@ -207,6 +237,9 @@ func _unhandled_input(event: InputEvent) -> void:
 func _ready() -> void:
 	view.deck_switch_requested.connect(_switch_deck)
 	view.card_activated.connect(_on_card_activated)
+	view.finisher_pressed.connect(_on_finisher_pressed)
 	
 	view. populate_decks(technique_skills, basic_skills, assist_skills)
 	view.close_all_decks()
+	
+	_start_battle()

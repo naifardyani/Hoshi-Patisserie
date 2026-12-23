@@ -181,11 +181,12 @@ func render_locks(locks: Array[Dictionary]) -> void:
 				lbl = child as Label
 				break
 		
-		lbl = Label.new()
-		lbl.name = "LockLabel"
-		lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		panel.add_child(lbl)
+		if lbl == null:
+			lbl = Label.new()
+			lbl.name = "LockLabel"
+			lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+			panel.add_child(lbl)
 
 		lbl.text = "✔ [%s]" % tag if broken else "[%s]" % tag
 
