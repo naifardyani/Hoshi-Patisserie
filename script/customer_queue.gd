@@ -47,3 +47,9 @@ func _init(list: Array[Dictionary]) -> void:
 	customers = list
 	_load_locks()
 	
+func advance() -> bool:
+	if current_index + 1 < customers.size():
+		current_index += 1
+		_load_locks()
+		return true
+	return false

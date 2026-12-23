@@ -26,7 +26,8 @@ var craving_locks: Array[Dictionary] = [
 ]
 
 #take data skill from skill_database.gd
-var technique_skills: Array[Dictionary] =  SkillDatabase.get_equipped_technique()
+#[TESTING] technique can be get/all
+var technique_skills: Array[Dictionary] =  SkillDatabase.get_all_technique()
 var basic_skills: Array[Dictionary] =  SkillDatabase.get_basic_actions()
 var assist_skills: Array[Dictionary] =  SkillDatabase.get_assist_cards() 
 
@@ -131,6 +132,7 @@ func _use_assist(data: Dictionary) -> void:
 	_refresh_ui()
 	_set_message("Assist Card active")
 	
+#AFTER THIS TO CONTROL MULTIPLE CUSTOMERS IN 1 NIGHT
 func _on_finisher_pressed() -> void:
 	if not is_player_turn or _battle_over or _is_serving or not queue.all_lock_broken():
 		return
@@ -145,8 +147,40 @@ func _on_finisher_pressed() -> void:
 	
 	if queue.all_served():
 		_battle_over = true
+		_is_serving = false
 		_set_message("WIN! ALL OUT SERVE")
+	
+	_set_message("SERVED! Onto next customer")
+	await get_tree().create_timer(1.0).timeout
+	if _battle_over:
+		_is_serving = false
+		return
+		
+	_next_customer()
+	
+func _next_customer() -> void:
+	if not queue.advance():
+		_battle_over = true
+		_is_serving = false
+		_refresh_ui()
+		return
+	
+	stats.reset_satisfaction()
+	last_flavor = BattleConfig.NEUTRAL_FLAVOR
+	is_guarding = false
+	_guard_reduction = 0.0
+	one_more_used = false
 	_is_serving = false
+	is_player_turn = true
+	
+	_refresh_ui()
+	_announce_customer()
+	
+func _announce_customer() -> void:
+	var customer: Dictionary = queue.current()
+	var c_name: String = str(customer.get("name", "Customer"))
+	var c_greetings: String = str(customer.get("greetings", "Hello"))
+	_set_message("[%d/%d] %s: %s" % [queue.current_index + 1, queue.total(), c_name, c_greetings])
 
 #Customer turn [LATER ADD MORE CUS ATTACK]
 func _end_player_turn() -> void:
@@ -174,6 +208,7 @@ func _end_player_turn() -> void:
 		return
 	if _battle_over:
 		return
+	one_more_used = false
 	is_player_turn = true
 	_refresh_ui()
 

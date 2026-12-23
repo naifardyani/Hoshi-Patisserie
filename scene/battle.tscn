@@ -54,15 +54,14 @@ offset_top = 18.0
 offset_right = 1309.0
 offset_bottom = 410.0
 
-[node name="CustomerPortrait" type="TextureRect" parent="ParallaxRig/CustomerArea" unique_id=1324042472]
+[node name="CustomerPortrait" type="TextureButton" parent="ParallaxRig/CustomerArea" unique_id=838469432]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 569.0
 offset_top = 153.0
 offset_right = 759.0
 offset_bottom = 480.0
-texture = ExtResource("4_ebedk")
-stretch_mode = 2
+texture_normal = ExtResource("4_ebedk")
 
 [node name="ReactionBubble" type="PanelContainer" parent="ParallaxRig/CustomerArea" unique_id=794969506]
 layout_mode = 1
