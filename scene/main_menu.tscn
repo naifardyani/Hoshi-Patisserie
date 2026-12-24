@@ -6,8 +6,8 @@ anchors_preset = 0
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1841017594]
 layout_mode = 0
-offset_right = 1165.0
-offset_bottom = 656.0
+offset_right = 1296.0
+offset_bottom = 736.0
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1335127754]
 layout_mode = 0
@@ -29,3 +29,7 @@ text = "Load
 [node name="Setting" type="Button" parent="VBoxContainer" unique_id=1568102913]
 layout_mode = 2
 text = "Setting"
+
+[node name="Quit" type="Button" parent="VBoxContainer" unique_id=2028979198]
+layout_mode = 2
+text = "Quit"

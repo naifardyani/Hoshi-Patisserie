@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://bm5l1lf2agayd" path="res://script/battle_scripts/battle_view.gd" id="2_ebedk"]
 [ext_resource type="Texture2D" uid="uid://bcjgd8pi7uqhv" path="res://assets/battle/table_perspective.png" id="2_ffp3s"]
 [ext_resource type="PackedScene" uid="uid://ct5kggbl1a6jy" path="res://scene/skill_card.tscn" id="2_soyo5"]
-[ext_resource type="Texture2D" uid="uid://bdux6k0vvrj1t" path="res://assets/battle/Customer Dummy.png" id="4_ebedk"]
+[ext_resource type="Texture2D" uid="uid://nhf3w2h1kjhi" path="res://assets/characters/suzu/Suzu.png" id="4_ebedk"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_40db7"]
 
@@ -55,12 +55,15 @@ offset_bottom = 410.0
 
 [node name="CustomerPortrait" type="TextureButton" parent="ParallaxRig/CustomerArea" unique_id=838469432]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 0)
+custom_maximum_size = Vector2(450, -1)
 layout_mode = 0
-offset_left = 569.0
-offset_top = 153.0
-offset_right = 759.0
-offset_bottom = 480.0
+offset_left = 454.0
+offset_top = -63.0
+offset_right = 904.0
+offset_bottom = 757.0
 texture_normal = ExtResource("4_ebedk")
+stretch_mode = 5
 
 [node name="ReactionBubble" type="PanelContainer" parent="ParallaxRig/CustomerArea" unique_id=794969506]
 layout_mode = 1

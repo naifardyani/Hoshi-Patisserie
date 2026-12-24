@@ -1,6 +1,9 @@
 extends RefCounted
 class_name BattleConfig
 
+#Prep config
+const MAX_TECHNIQUE_NORMAL: int = 4
+
 # Early Player Stats
 const MAX_HP : int = 100
 const START_HP : int = 100
@@ -18,6 +21,3 @@ const CLASH_HP_PENALTY: int = 10
 const LOCK_SATISFACTION_BONUS: int = 25
 const STACK_SATISFACTION_BONUS: int = 8
 const CUSTOMER_STRESS_HP: int = 10
-const GUARD_REDUCTION: float = 0.6
-const WHISK_SP_GAIN: int = 25
-const CHAMOMILE_HP_GAIN: int = 25
