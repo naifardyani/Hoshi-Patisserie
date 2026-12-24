@@ -54,12 +54,12 @@ func _start_battle() -> void:
 	last_flavor = BattleConfig.NEUTRAL_FLAVOR
 	
 	_refresh_ui()
-	var first_customer: Dictionary = queue.current()
+	_announce_customer()
 
 func _use_technique(data: Dictionary) -> void:
 	var cost: int = int(data.get("sp", 0))
 	if not stats.spend_sp(cost):
-		_set_message("SP is not enough")
+		_react("no_sp")
 		return
 	
 	_close_deck()
@@ -71,7 +71,7 @@ func _use_technique(data: Dictionary) -> void:
 		stats.change_hp(-BattleConfig.CLASH_HP_PENALTY)
 		last_flavor = BattleConfig. NEUTRAL_FLAVOR
 		_refresh_ui()
-		_set_message("Flavor Clash!")
+		_react("clash")
 		if not _check_lose_condition():
 			_end_player_turn()
 		return
@@ -84,25 +84,25 @@ func _use_technique(data: Dictionary) -> void:
 		stats.change_satisfaction(BattleConfig.LOCK_SATISFACTION_BONUS)
 		_refresh_ui()
 		if queue.all_lock_broken():
-			_set_message("Craving hit: ALL LOCK BROKEN")
+			_react("all_lock_broken")
 			return
 		if not one_more_used:
 			one_more_used = true
-			_set_message("Craving hit: 1 MORE")
+			_react("lock_break")
 			return
-		_set_message("Craving Hit 1 MORE  limit reached")
+		_react("one_more_limit")
 		_end_player_turn()
 		return
 		
 	stats.change_satisfaction(BattleConfig.STACK_SATISFACTION_BONUS)
 	_refresh_ui()
-	_set_message("Flavor %s Added" %tag)
+	_react("stack")
 	_end_player_turn()
 		
 func _use_basic(data: Dictionary) -> void:
 	var cost: int = int(data.get("sp", 0))
 	if not stats.spend_sp(cost):
-		_set_message("SP is not enough")
+		_react("no_sp")
 		return
 	
 	_close_deck()
@@ -110,29 +110,29 @@ func _use_basic(data: Dictionary) -> void:
 		"add_sp":
 			var sp_gain = int(data.get("effect_value", 0))
 			stats.change_sp(sp_gain)
-			_set_message("Whisk Base")
+			_react("basic_sp")
 		"guard":
 			is_guarding =  true
 			_guard_reduction = float(data.get("effect_value", 0))
-			_set_message('Steady hand')
+			_react("basic_guard")
 		"heal":
 			var hp_gain = int(data.get("effect_value", 0))
 			stats.change_hp(hp_gain)
-			_set_message("Sip Chamomile")
+			_react("basic_heal")
 	
 	_refresh_ui()
 	_end_player_turn()
 	
 func _use_assist(data: Dictionary) -> void:
 	if assist_used:
-		_set_message("Assist card used")
+		_react("assist")
 		return
 	
 	assist_used = true
 	last_flavor = BattleConfig.NEUTRAL_FLAVOR
 	_close_deck()
 	_refresh_ui()
-	_set_message("Assist Card active")
+	_react("assist")
 	
 #AFTER THIS TO CONTROL MULTIPLE CUSTOMERS IN 1 NIGHT
 func _on_finisher_pressed() -> void:
@@ -152,8 +152,8 @@ func _on_finisher_pressed() -> void:
 		_is_serving = false
 		_set_message("WIN! ALL OUT SERVE")
 	
-	_set_message("SERVED! Onto next customer")
-	await get_tree().create_timer(1.0).timeout
+	_react("served")
+	await get_tree().create_timer(1.2).timeout
 	if _battle_over:
 		_is_serving = false
 		return
@@ -180,7 +180,7 @@ func _next_customer() -> void:
 	
 func _announce_customer() -> void:
 	var customer: Dictionary = queue.current()
-	_current_char_id = str(customer.get("id", "default_male"))
+	_current_char_id = str(customer.get("id",))
 	
 	view.set_customer_info(
 		CustomerDatabase.get_display_name(_current_char_id),
@@ -204,7 +204,7 @@ func _end_player_turn() -> void:
 	var dmg: int = BattleConfig.CUSTOMER_STRESS_HP
 	if is_guarding:
 		dmg = int(round(float(dmg) * (1.0 - _guard_reduction)))
-		_set_message("Guard")
+		_react("guard")
 	else:
 		_set_message("Got normal damage")
 		

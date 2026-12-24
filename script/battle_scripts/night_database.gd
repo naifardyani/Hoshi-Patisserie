@@ -4,7 +4,7 @@ class_name NightDatabase
 
 const NIGHT: Dictionary = {
 	1: {"turn_limit" : 7,  "customer" : [
-		{"id": "station_head", "locks": ["WARM", "CRISP", "CHILLED"]},
+		{"id": "raven_head", "locks": ["WARM", "CRISP", "CHILLED"]},
 		{"id": "hs_student", "locks": ["SWEET", "WARM", "BITTER"]},
 		{"id": "default_female", "locks": ["BITTER", "FUDGY", "CHILLED"]}
 	]

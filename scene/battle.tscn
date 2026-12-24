@@ -39,7 +39,7 @@ offset_bottom = 40.0
 clip_children = 1
 layout_mode = 0
 offset_left = -53.0
-offset_top = -62.0
+offset_top = -20.0
 offset_right = 1331.0
 offset_bottom = 755.0
 texture = SubResource("PlaceholderTexture2D_40db7")
@@ -50,7 +50,6 @@ unique_name_in_owner = true
 layout_mode = 3
 anchors_preset = 0
 offset_left = -46.0
-offset_top = 18.0
 offset_right = 1309.0
 offset_bottom = 410.0
 
@@ -73,8 +72,10 @@ offset_bottom = 189.0
 
 [node name="ReactionLabel" type="Label" parent="ParallaxRig/CustomerArea/ReactionBubble" unique_id=653613523]
 unique_name_in_owner = true
+custom_maximum_size = Vector2(300, 200)
 layout_mode = 2
-text = "Woww! It's delicious!"
+text = "[Reaction]"
+autowrap_mode = 3
 
 [node name="CustomerInfoPanel" type="PanelContainer" parent="ParallaxRig/CustomerArea" unique_id=1541395569]
 unique_name_in_owner = true
@@ -93,15 +94,19 @@ layout_mode = 2
 
 [node name="CustomerNameLabel" type="Label" parent="ParallaxRig/CustomerArea/CustomerInfoPanel/InfoVBox" unique_id=1725395229]
 unique_name_in_owner = true
+custom_maximum_size = Vector2(200, -1)
 layout_mode = 2
+autowrap_mode = 3
 
 [node name="CustomerDescLabel" type="Label" parent="ParallaxRig/CustomerArea/CustomerInfoPanel/InfoVBox" unique_id=1563447422]
 unique_name_in_owner = true
+custom_maximum_size = Vector2(200, 150)
 layout_mode = 2
+autowrap_mode = 3
 
 [node name="CravingLocksRow" type="HBoxContainer" parent="ParallaxRig/CustomerArea/CustomerInfoPanel/InfoVBox" unique_id=481222487]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 150)
+custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 
 [node name="CounterLayer" type="Control" parent="ParallaxRig" unique_id=112445680]
@@ -206,7 +211,7 @@ offset_bottom = 53.0
 
 [node name="DayHeaderLabel" type="Label" parent="TopBar/CalendarPanel" unique_id=693361016]
 layout_mode = 2
-text = "Monday, 1 Dec"
+text = "[day]"
 
 [node name="SatisfactionBar" type="ProgressBar" parent="TopBar" unique_id=1420387549]
 unique_name_in_owner = true
@@ -248,6 +253,7 @@ alignment = 1
 
 [node name="PrevHint" type="Label" parent="HandHUD/DeckSwitcher" unique_id=1946197380]
 layout_mode = 2
+text = "Prev"
 
 [node name="TabTechniques" type="Button" parent="HandHUD/DeckSwitcher" unique_id=568525287]
 unique_name_in_owner = true
@@ -266,6 +272,7 @@ text = "Basic"
 
 [node name="NextHint" type="Label" parent="HandHUD/DeckSwitcher" unique_id=1750591101]
 layout_mode = 2
+text = "Next"
 
 [node name="CardViewport" type="Control" parent="HandHUD" unique_id=1101656391]
 unique_name_in_owner = true

@@ -3,7 +3,7 @@ class_name CustomerDatabase
 
 const CHARACTERS: Dictionary ={
 	"raven_head" : {
-		"name": "Station Head",
+		"name": "Station Head: Mr. Kuro",
 		"desc": "A strict night-line raven in charge of this station. He looks scary, but maybe he has some soft spots?",
 		"reactions" : {
 			"greeting": "Evening. The express will leave on schedule as always. Now, surprise me.",
@@ -168,22 +168,22 @@ const CHARACTERS: Dictionary ={
 		"name": "Overpacking Student",
 		"desc": "A senior high school student with a BIG heavy backpack. Looks exhausted",
 		"reactions" : {
-			"greeting": "",
-			"lock_break": "",
-			"one_more_limit": "",
-			"all_locks_broken": "",
-			"stack": "",
-			"clash": "",
-			"basic_sp": "",
-			"basic_guard": "t",
-			"basic_heal": "",
-			"assist": "",
-			"turn_wait": "",
-			"turn_wait_guarded": "",
-			"no_sp": "",
-			"served": "",
-			"lose_hp": "",
-			"lose_turn": ""
+			"greeting": "Hello",
+			"lock_break": "Oh, nice! Honestly, needed a win today",
+			"one_more_limit": "Whoa, fast! I wish i can clear questions that fast.",
+			"all_locks_broken": "Looks really good! Mind plaing it once you're ready?",
+			"stack": "Fine by me. Sometimes sticking to safe option is the best option",
+			"clash": "Oof...feels like mixing 2 heavy subject into cram school",
+			"basic_sp": "No rush!",
+			"basic_guard": "Smart. I amazed anyone actually guard",
+			"basic_heal": "Chamomile? My caffeine intake is...questionable",
+			"assist": "Nice sace. We all need a reset buttton",
+			"turn_wait": "Just resting my back from this heavy backpack! Take your time",
+			"turn_wait_guarded": "Pretty calm over here. It's pretty reassuring",
+			"no_sp": "Out of energy? Yeah...story of my life actually",
+			"served": "Thanks! I am also happy when you can serve customer smoothly",
+			"lose_hp": "Hey, don't beat yourself up!",
+			"lose_turn": "Ah, my train here. I'll catch you tomorrow"
 		}
 	}
 }
