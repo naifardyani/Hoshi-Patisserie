@@ -18,6 +18,8 @@ var is_player_turn: bool = true
 var _battle_over: bool = false
 var _is_serving: bool = false
 
+var _current_char_id: String = "default_male"
+
 var last_flavor:String = "NEUTRAL"
 var craving_locks: Array[Dictionary] = [
 	{"tag": "WARM", "broken": false},
@@ -178,9 +180,17 @@ func _next_customer() -> void:
 	
 func _announce_customer() -> void:
 	var customer: Dictionary = queue.current()
-	var c_name: String = str(customer.get("name", "Customer"))
-	var c_greetings: String = str(customer.get("greetings", "Hello"))
-	_set_message("[%d/%d] %s: %s" % [queue.current_index + 1, queue.total(), c_name, c_greetings])
+	_current_char_id = str(customer.get("id", "default_male"))
+	
+	view.set_customer_info(
+		CustomerDatabase.get_display_name(_current_char_id),
+		CustomerDatabase.get_display_desc(_current_char_id),
+	)
+	view.set_customer_info_open(true, true)
+	_react("greeting")
+	
+func _react(event_key: String) -> void:
+	view.set_reaction(CustomerDatabase.get_line(_current_char_id, event_key, _day))
 
 #Customer turn [LATER ADD MORE CUS ATTACK]
 func _end_player_turn() -> void:
@@ -211,6 +221,11 @@ func _end_player_turn() -> void:
 	one_more_used = false
 	is_player_turn = true
 	_refresh_ui()
+
+func _on_customer_clicked() -> void:
+	if _is_serving:
+		return
+	view.toggle_customer_info()
 
 func _check_lose_condition() -> bool:
 	if stats.is_out_of_hp():
@@ -273,6 +288,7 @@ func _ready() -> void:
 	view.deck_switch_requested.connect(_switch_deck)
 	view.card_activated.connect(_on_card_activated)
 	view.finisher_pressed.connect(_on_finisher_pressed)
+	view.custommer_pressed.connect(_on_customer_clicked)
 	
 	view. populate_decks(technique_skills, basic_skills, assist_skills)
 	view.close_all_decks()

@@ -8,6 +8,7 @@ signal card_focused(card: SkillCard)
 signal card_activated(card: SkillCard)
 signal deck_switch_requested(deck_index: int)
 signal finisher_pressed
+signal custommer_pressed
 
 @onready var card_viewport: Control = %CardViewport
 @onready var technique_deck: HBoxContainer = %TechniqueDeck
@@ -33,7 +34,7 @@ signal finisher_pressed
 @onready var customer_portrait: TextureButton = %CustomerPortrait
 @onready var collapsible_button: Button = %CollapseButton
 
-@onready var customer_info_panel: PanelContainer = %CustomerInfoPanel2
+@onready var customer_info_panel: PanelContainer = %CustomerInfoPanel
 @onready var customer_name_label: Label = %CustomerNameLabel
 @onready var customer_desc_label: Label = %CustomerDescLabel
 
@@ -48,6 +49,7 @@ var _slide_distance: float = 700.0
 var _camera_tween: Tween
 
 var _is_info_open: bool = true
+var _info_tween: Tween
 
 #take data skill from skill_database.gd
 var technique_skills: Array[Dictionary] =  SkillDatabase.get_equipped_technique()
@@ -199,6 +201,32 @@ func render_locks(locks: Array[Dictionary]) -> void:
 			panel.add_child(lbl)
 
 		lbl.text = "✔ [%s]" % tag if broken else "[%s]" % tag
+		
+#customer collapsible info
+func set_customer_info(char_name: String, char_desc: String) -> void:
+	customer_name_label.text = char_name
+	customer_desc_label.text = char_desc
+
+func set_customer_info_open(open:bool, animate: bool = true) -> void:
+	_is_info_open = open
+	if _info_tween and _info_tween.is_valid():
+		_info_tween.kill()
+		
+	if not animate:
+		customer_info_panel.visible = open
+		return
+	if open:
+		customer_info_panel.visible = true
+		_info_tween = create_tween().set_ease(Tween.EASE_IN).set_ease(Tween.EASE_OUT)
+	else:
+		_info_tween = create_tween().set_ease(Tween.EASE_IN).set_ease(Tween.EASE_OUT)
+		_info_tween.chain().tween_callback(func() -> void:
+			if not _is_info_open:
+				customer_info_panel.visible = false
+		)
+		
+func toggle_customer_info() -> void:
+	set_customer_info_open(not _is_info_open, true)
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -218,5 +246,7 @@ func _ready() -> void:
 	tab_basic.pressed.connect(func() -> void:  deck_switch_requested.emit(SkillDatabase.CardType.BASIC))
 	tab_assist.pressed.connect(func() -> void:  deck_switch_requested.emit(SkillDatabase.CardType.ASSIST))
 	finisher_button.pressed.connect(func() -> void: finisher_pressed.emit())
+	customer_portrait.pressed.connect(func() -> void: custommer_pressed.emit())
+	collapsible_button.pressed.connect(func() -> void: set_customer_info_open(false))
 	
 	close_all_decks()

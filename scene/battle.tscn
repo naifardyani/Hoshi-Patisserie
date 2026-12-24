@@ -88,6 +88,7 @@ offset_bottom = 332.0
 layout_mode = 2
 
 [node name="CollapseButton" type="Button" parent="ParallaxRig/CustomerArea/CustomerInfoPanel/InfoVBox" unique_id=53922112]
+unique_name_in_owner = true
 layout_mode = 2
 
 [node name="CustomerNameLabel" type="Label" parent="ParallaxRig/CustomerArea/CustomerInfoPanel/InfoVBox" unique_id=1725395229]

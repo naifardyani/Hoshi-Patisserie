@@ -96,7 +96,7 @@ const CHARACTERS: Dictionary ={
 		}
 	},
 	"bear_mayor" : {
-		"name": "Mayor Kumari",
+		"name": "Mayor Kumara",
 		"desc": "Stern official weighing whether to shut the night station down for good.",
 		"reactions" : {
 			"greeting": "I am here to inspect whether this night station warrants staying open",
@@ -165,8 +165,8 @@ const CHARACTERS: Dictionary ={
 		}
 	},
 	"hs_student" : {
-		"name": "After School Regular",
-		"desc": "Random cheerful average girl.",
+		"name": "Overpacking Student",
+		"desc": "A senior high school student with a BIG heavy backpack. Looks exhausted",
 		"reactions" : {
 			"greeting": "",
 			"lock_break": "",
@@ -188,6 +188,25 @@ const CHARACTERS: Dictionary ={
 	}
 }
 
+const FALLBACK_REACTION: Dictionary = {
+	"greeting": "Hello, one pastry please.",
+		"lock_break": "That hit the spot",
+		"one_more_limit": "Great pace",
+		"all_locks_broken": "Looks ready to serve",
+		"stack": "Interesting layer",
+		"clash": "They are clashing",
+		"basic_sp": "Preparing the base...",
+		"basic_guard": "Staying steady...",
+		"basic_heal": "Take a quick sip",
+		"assist": "Assisting",
+		"turn_wait": "Waiting...",
+		"turn_wait_guarded": "",
+		"no_sp": "Not enough sp",
+		"served": "Delicious! Thank you!",
+		"lose_hp": "Out of compusure",
+		"lose_turn": "Out of turns"
+}
+
 static func get_character(character_id: String) -> Dictionary:
 	if CHARACTERS.has(character_id):
 		return CHARACTERS[character_id]
@@ -205,7 +224,7 @@ static func _pick_line(entry: Variant) -> String:
 		return str(list.pick_random())
 	return str(entry)
 
-static func get_line(character_id:String, event_key: String, day: int) -> void:
+static func get_line(character_id:String, event_key: String, day: int) -> String:
 	var char_data: Dictionary = get_character(character_id)
 	
 	var overrides: Dictionary = char_data.get("day_overrides", {})
@@ -217,3 +236,5 @@ static func get_line(character_id:String, event_key: String, day: int) -> void:
 	var reactions: Dictionary = char_data.get("reactions", {})
 	if reactions.has(event_key):
 			return _pick_line(reactions[event_key])
+			
+	return _pick_line(FALLBACK_REACTION.get( event_key, ""))
