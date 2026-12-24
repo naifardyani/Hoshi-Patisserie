@@ -185,6 +185,13 @@ const CHARACTERS: Dictionary ={
 			"lose_hp": "Hey, don't beat yourself up!",
 			"lose_turn": "Ah, my train here. I'll catch you tomorrow"
 		}
+	},
+	"developer": {
+		"name": "The Developer [Before: Overpacking Student]",
+		"desc": "It's me! XD I am the developer behind this game. I hope you enjoy this! If you're the reviewer or fraud team, ganbatte! :D",
+		"reactions" : {
+			
+		}
 	}
 }
 

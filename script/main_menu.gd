@@ -1,6 +1,6 @@
 extends Control
 
-@onready var start_button: Button = %PlayButton
+@onready var start_button: Button = %StartButton
 @onready var quit_button: Button = %QuitButton
 
 func _on_start_pressed() -> void:

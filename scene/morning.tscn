@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://c4xvfpe7aqnvk"]
 
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_r8jx8"]
+
 [node name="MorningPrep" type="Control" unique_id=1953454043]
 layout_mode = 3
 anchors_preset = 15
@@ -36,6 +38,8 @@ grow_vertical = 2
 layout_mode = 2
 
 [node name="BulletinPanel" type="PanelContainer" parent="MainMargin/MainHBox" unique_id=1551414369]
+custom_minimum_size = Vector2(500, 0)
+custom_maximum_size = Vector2(300, -1)
 layout_mode = 2
 
 [node name="BulletinVBox" type="VBoxContainer" parent="MainMargin/MainHBox/BulletinPanel" unique_id=1418657030]
@@ -48,22 +52,31 @@ text = "Day [int]"
 
 [node name="NewsLabel" type="Label" parent="MainMargin/MainHBox/BulletinPanel/BulletinVBox" unique_id=2019084687]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 0)
+custom_maximum_size = Vector2(500, -1)
 layout_mode = 2
-text = "Lorem ipsum dolor sit amet"
+text = "Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet"
+autowrap_mode = 3
 
 [node name="HintTagsLabel" type="Label" parent="MainMargin/MainHBox/BulletinPanel/BulletinVBox" unique_id=254873774]
 unique_name_in_owner = true
 layout_mode = 2
-text = "Hit"
+text = "Hit tag....or should i use cravin locks like before? "
+autowrap_mode = 3
 
 [node name="PrepVbox" type="VBoxContainer" parent="MainMargin/MainHBox" unique_id=1734267126]
 layout_mode = 2
 
 [node name="SlotCountLabel" type="Label" parent="MainMargin/MainHBox/PrepVbox" unique_id=2051773775]
 layout_mode = 2
+text = "[Slot]"
 
 [node name="SkillGrid" type="GridContainer" parent="MainMargin/MainHBox/PrepVbox" unique_id=1439574339]
+custom_minimum_size = Vector2(500, 300)
 layout_mode = 2
+columns = 3
 
 [node name="NextButton" type="Button" parent="MainMargin/MainHBox/PrepVbox" unique_id=1052097539]
+custom_minimum_size = Vector2(50, 80)
 layout_mode = 2
+icon = SubResource("PlaceholderTexture2D_r8jx8")
