@@ -10,7 +10,7 @@ extends Control
 
 @export var skill_card_scene: PackedScene
 var _card_nodes: Dictionary = {}
-var _cardorder: Dictionary = {}
+var _card_order: Dictionary = {}
 
 var all_techniques: Array[Dictionary]
 var _selected_ids: Array[String]
@@ -29,24 +29,29 @@ func _build_tonight_hint_tags() -> String:
 func _spawn_skill_cards() -> void:
 	for child: Node in skill_grid.get_children():
 		child.queue_free()
+	for child: Node in selected_deck.get_children():
+		child.queue_free()
 	_card_nodes.clear()
+	_card_order.clear()
+	_selected_ids.clear()
 		
-	for skill: Dictionary in all_techniques:
+	for i: int in range(all_techniques.size()):
+		var skill: Dictionary = all_techniques[i]
 		var skill_id: String = str(skill.get("id"))
 		var card: SkillCard = skill_card_scene.instantiate() as SkillCard
 		skill_grid.add_child(card)
 		card.setup(skill, true, SkillDatabase.CardType.TECHNIQUE)
 		
-		if GameManager.selected_technique_ids.has(skill_id) and _selected_ids.size() < _required_slots:
-			_selected_ids.append(skill_id)
-		
 		card.card_activated.connect(_on_card_activated)
 		card.card_focused.connect(_on_card_focused)
 		_card_nodes[skill_id] = card
+		_card_order[skill_id] = i
 		
 	_refresh_card_visuals()
 		
-	if skill_grid.get_child_count() > 0:
+	if _selected_ids.size() >= _required_slots:
+		next_button.call_deferred("grab_focus")
+	elif skill_grid.get_child_count() > 0:
 		(skill_grid.get_child(0) as Control).call_deferred("grab_focus")
 
 func _equip_cards(card: SkillCard, skill_id: String) -> void:
@@ -57,27 +62,55 @@ func _equip_cards(card: SkillCard, skill_id: String) -> void:
 	if card.has_focus():
 		card.release_focus()
 	
+	if not _selected_ids.has(skill_id):
+		_selected_ids.append(skill_id)
 	card.reparent(selected_deck, false)
-	_selected_ids.append(skill_id)
+	
 	_refresh_card_visuals()
 	_refresh_status()
+	print("[EQUIPPED] ids=", _selected_ids, " | slot=", slot_count_label.text)
 	
 	if _selected_ids.size() >= _required_slots:
 		next_button.call_deferred("grab_focus")
 	else:
 		_focus_after_move(skill_grid, old_index, next_button)
 
+func _unequip_card(card: SkillCard, skill_id: String) -> void:
+	var old_index: int = card.get_index()
+	if card.has_focus():
+		card.release_focus()
+	
+	_selected_ids.erase(skill_id)
+	card.reparent(skill_grid, false)
+	
+	_refresh_status()
+	_refresh_card_visuals()
+	
+	_restore_grid_order(card, skill_id)
+	_focus_after_move(selected_deck, old_index, card)
+
+func _restore_grid_order(card: SkillCard, skill_id: String) -> void:
+	var target_order: int = int(_card_order.get(skill_id, 0))
+	var insert_index: int = 0
+	for child: Node in skill_grid.get_children():
+		if child == card:
+			continue
+		var other_card: SkillCard = child as SkillCard
+		if other_card == null:
+			continue
+		var other_id: String = str(other_card.skill_data.get("id"))
+		if int(_card_order.get(other_id, 0)) < target_order:
+			insert_index += 1
+	
+	skill_grid.move_child(card, insert_index)
+
 func _on_card_activated(card: SkillCard) -> void:
 	var skill_id: String = str(card.skill_data.get("id"))
-	if _selected_ids.has(skill_id):
-		_selected_ids.erase(skill_id)
-	else:
-		if _selected_ids.size() >= _required_slots:
-			return
-		_selected_ids.append(skill_id)
-	
-	_refresh_card_visuals()
-	_refresh_status()
+	print("[CLICK] id= ", skill_id, " | parent= ", card.get_parent().name, " | ids= ", _selected_ids)
+	if card.get_parent() == selected_deck:
+		_unequip_card(card, skill_id)
+	else: 
+		_equip_cards(card, skill_id)
 
 func _on_card_focused(card: SkillCard) -> void:
 	var data: Dictionary = card.skill_data

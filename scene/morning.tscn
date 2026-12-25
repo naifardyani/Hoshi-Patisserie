@@ -85,6 +85,7 @@ columns = 3
 
 [node name="SelectedDeck" type="HBoxContainer" parent="MainMargin/MainHBox/PrepVbox" unique_id=2116393551]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(500, 0)
 layout_mode = 2
 
 [node name="NextButton" type="Button" parent="MainMargin/MainHBox/PrepVbox" unique_id=1052097539]
