@@ -5,10 +5,15 @@
 [ext_resource type="Texture2D" uid="uid://bcjgd8pi7uqhv" path="res://assets/battle/table_perspective.png" id="2_ffp3s"]
 [ext_resource type="PackedScene" uid="uid://ct5kggbl1a6jy" path="res://scene/skill_card.tscn" id="2_soyo5"]
 [ext_resource type="Texture2D" uid="uid://nhf3w2h1kjhi" path="res://assets/characters/suzu/Suzu.png" id="4_ebedk"]
+[ext_resource type="Texture2D" uid="uid://kkq0a4wjkbu2" path="res://assets/battle/stats_board.png" id="6_q27o7"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_40db7"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_0iwki"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4813a"]
+atlas = ExtResource("6_q27o7")
+region = Rect2(56.794815, 28.10255, 403.38458, 430.6666)
 
 [node name="BattleUI" type="Control" unique_id=1330597307]
 layout_mode = 3
@@ -165,6 +170,11 @@ offset_top = 402.0
 offset_right = 300.0
 offset_bottom = 551.0
 
+[node name="TextureRect" type="TextureRect" parent="ParallaxRig/CounterLayer/StatusPanel" unique_id=173321452]
+layout_mode = 2
+texture = SubResource("AtlasTexture_4813a")
+expand_mode = 4
+
 [node name="StatusVBox" type="VBoxContainer" parent="ParallaxRig/CounterLayer/StatusPanel" unique_id=429147734]
 propagate_maximum_size = false
 layout_mode = 2
@@ -292,10 +302,10 @@ layout_mode = 1
 anchors_preset = -1
 anchor_right = 0.574
 anchor_bottom = 0.92300004
-offset_left = -8.0
-offset_top = 46.0
-offset_right = -34.432007
-offset_bottom = 2.4089966
+offset_left = -22.0
+offset_top = 83.0
+offset_right = -48.432007
+offset_bottom = 39.408997
 alignment = 1
 
 [node name="BasicDeck" type="HBoxContainer" parent="HandHUD/CardViewport" unique_id=1278803724]

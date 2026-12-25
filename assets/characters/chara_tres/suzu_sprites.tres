@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="CharacterPortraitSet" format=3 uid="uid://4pypovqpaco4"]
+
+[ext_resource type="Script" uid="uid://lo8bmuvwquas" path="res://script/resource_script/character_portrait_set.gd" id="1_1yfno"]
+[ext_resource type="Texture2D" uid="uid://cop8h6pjiska8" path="res://assets/characters/suzu/Suzu_excited.png" id="1_32wr3"]
+[ext_resource type="Texture2D" uid="uid://sd0172pvyoyo" path="res://assets/characters/suzu/Suzu_happy.png" id="2_kmbkd"]
+[ext_resource type="Texture2D" uid="uid://bii5q6vuqli5v" path="res://assets/characters/suzu/Suzu_angry.png" id="3_htq7d"]
+[ext_resource type="Texture2D" uid="uid://vhghvdhsqlh0" path="res://assets/characters/suzu/Suzu_normal.png" id="4_a71cf"]
+[ext_resource type="Texture2D" uid="uid://cduy44edmnxm4" path="res://assets/characters/suzu/Suzu_talking.png" id="6_ggtlu"]
+
+[resource]
+script = ExtResource("1_1yfno")
+character_id = "cat_critic"
+normal = ExtResource("4_a71cf")
+talking = ExtResource("6_ggtlu")
+excited = ExtResource("1_32wr3")
+happy = ExtResource("2_kmbkd")
+negative = ExtResource("3_htq7d")
+metadata/_custom_type_script = "uid://lo8bmuvwquas"

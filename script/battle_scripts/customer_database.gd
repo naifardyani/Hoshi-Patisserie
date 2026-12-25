@@ -222,7 +222,7 @@ const FALLBACK_REACTION: Dictionary = {
 		"basic_heal": "Take a quick sip",
 		"assist": "Assisting",
 		"turn_wait": "Waiting...",
-		"turn_wait_guarded": "",
+		"turn_wait_guarded": "You look steady",
 		"no_sp": "Not enough sp",
 		"served": "Delicious! Thank you!",
 		"lose_hp": "Out of compusure",
@@ -260,3 +260,25 @@ static func get_line(character_id:String, event_key: String, day: int) -> String
 			return _pick_line(reactions[event_key])
 			
 	return _pick_line(FALLBACK_REACTION.get( event_key, ""))
+
+const EVENT_EXPRESSION: Dictionary = {
+	"greeting": "talking",
+	"lock_break": "happy",
+	"one_more_limit": "excited",
+	"all_locks_broken": "excited",
+	"stack": "talking",
+	"clash": "negative",
+	"basic_sp": "talking",
+	"basic_guard": "talking",
+	"basic_heal": "talking",
+	"assist": "talking",
+	"turn_wait": "talking",
+	"turn_wait_guarded": "normal",
+	"no_sp": "talking",
+	"served": "happy",
+	"lose_hp": "negative",
+	"lose_turn": "negative"
+}
+
+static func get_expression(event_key: String) -> String:
+	return str(EVENT_EXPRESSION.get(event_key, "normal"))

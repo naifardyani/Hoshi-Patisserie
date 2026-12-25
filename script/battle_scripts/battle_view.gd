@@ -2,6 +2,7 @@ class_name BattleView
 extends Node
 
 @export var skill_card_scene: PackedScene
+@export var portrait_sets: Array[CharacterPortraitSet] = []
 
 #signals to battle.gd
 signal card_focused(card: SkillCard)
@@ -32,8 +33,8 @@ signal custommer_pressed
 @onready var finisher_button: Button = %FinisherButton
 
 @onready var customer_portrait: TextureButton = %CustomerPortrait
-@onready var collapsible_button: Button = %CollapseButton
 
+@onready var collapsible_button: Button = %CollapseButton
 @onready var customer_info_panel: PanelContainer = %CustomerInfoPanel
 @onready var customer_name_label: Label = %CustomerNameLabel
 @onready var customer_desc_label: Label = %CustomerDescLabel
@@ -45,6 +46,12 @@ var _current_deck_index : int = -1
 var _deck_tween: Tween
 var _deck_home_x: Array[float]
 var _slide_distance: float = 700.0
+
+var _portrait_map: Dictionary ={}
+var _active_portraits: CharacterPortraitSet = null
+var _portrait_tween: Tween
+var _portrait_base_x: float = 0.0
+var _has_portrait_base: bool = false
 
 var _camera_tween: Tween
 
@@ -67,8 +74,7 @@ func _spawn_deck(container: HBoxContainer, skills: Array[Dictionary], card_type:
 		card.setup(data, is_tech, card_type)
 		card.card_focused.connect(_on_card_focused)
 		card.card_activated.connect(_on_card_activated)
-		
-		
+
 func populate_decks(techniques: Array[Dictionary], basics: Array[Dictionary], assist: Array[Dictionary]) -> void:
 	_spawn_deck(technique_deck, techniques, SkillDatabase.CardType.TECHNIQUE)
 	_spawn_deck(basic_deck, basics, SkillDatabase.CardType.BASIC)
@@ -78,17 +84,17 @@ func _focus_first_card(container: HBoxContainer) -> void:
 	if container.get_child_count() > 0:
 		var first_card: Control = container.get_child(0) as Control
 		first_card.call_deferred("grab_focus")
-		
+
 func _on_card_focused(card: SkillCard) -> void:
 	card_focused.emit(card)
-	
+
 func _on_card_activated(card: SkillCard) -> void:
 	card_activated.emit(card)
-	
+
 func _update_tab_visual(active_index: int) -> void:
 	for i: int in range(_tabs.size()):
 		_tabs[i].modulate = Color.WHITE if i == active_index else Color(0.55, 0.55, 0.55)
-	
+
 func slide_to_deck(deck_index: int, animate: bool) -> void:
 	if _deck.is_empty() or deck_index < 0 or deck_index >=  _deck.size():
 		return
@@ -143,8 +149,8 @@ func close_all_decks() -> void:
 		_deck[i].visible = false
 		_deck[i].position.x = _deck_home_x[i]
 	_update_tab_visual(-1)
-	
-# AFTER THIS ALL ABT HUD
+
+# --- HUD ---
 func update_stats(stats: BattleStats) -> void:
 	hp_bar.max_value = stats.max_hp
 	hp_bar.value = stats.hp
@@ -201,7 +207,7 @@ func render_locks(locks: Array[Dictionary]) -> void:
 			panel.add_child(lbl)
 
 		lbl.text = "✔ [%s]" % tag if broken else "[%s]" % tag
-		
+
 #customer collapsible info
 func set_customer_info(char_name: String, char_desc: String) -> void:
 	customer_name_label.text = char_name
@@ -228,6 +234,25 @@ func set_customer_info_open(open:bool, animate: bool = true) -> void:
 func toggle_customer_info() -> void:
 	set_customer_info_open(not _is_info_open, true)
 
+#ALL abt Customer Unique Sprites
+func _build_portrait_map() -> void:
+	_portrait_map.clear()
+	for entry: CharacterPortraitSet in portrait_sets:
+		if entry != null and entry.character_id != "":
+			_portrait_map[entry.character_id] = entry
+
+func _reset_portrait_transform() -> void:
+	if _portrait_tween and _portrait_tween.is_valid():
+		_portrait_tween.kill()
+	customer_portrait.scale = Vector2.ONE
+	if _has_portrait_base:
+		customer_portrait.position.x = _portrait_base_x
+		_has_portrait_base = false
+
+func set_customer_character(char_id: String) -> void:
+	_reset_portrait_transform()
+	_active_portraits = _portrait_map.get(char_id, null) as CharacterPortraitSet
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	_deck = [technique_deck, basic_deck, assist_deck]
@@ -242,11 +267,13 @@ func _ready() -> void:
 	if card_viewport.size.x > 0.0:
 		_slide_distance = card_viewport.size.x + 40.0
 	
+	_build_portrait_map()
+	customer_portrait.pressed.connect(func() -> void: custommer_pressed.emit())
+	
 	tab_technique.pressed.connect(func() -> void:  deck_switch_requested.emit(SkillDatabase.CardType.TECHNIQUE))
 	tab_basic.pressed.connect(func() -> void:  deck_switch_requested.emit(SkillDatabase.CardType.BASIC))
 	tab_assist.pressed.connect(func() -> void:  deck_switch_requested.emit(SkillDatabase.CardType.ASSIST))
 	finisher_button.pressed.connect(func() -> void: finisher_pressed.emit())
-	customer_portrait.pressed.connect(func() -> void: custommer_pressed.emit())
 	collapsible_button.pressed.connect(func() -> void: set_customer_info_open(false))
 	
 	close_all_decks()
