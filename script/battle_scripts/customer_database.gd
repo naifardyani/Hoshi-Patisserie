@@ -177,7 +177,7 @@ const CHARACTERS: Dictionary ={
 			"basic_sp": "No rush!",
 			"basic_guard": "Smart. I amazed anyone actually guard",
 			"basic_heal": "Chamomile? My caffeine intake is...questionable",
-			"assist": "Nice sace. We all need a reset buttton",
+			"assist": "Nice save. We all need a reset buttton",
 			"turn_wait": "Just resting my back from this heavy backpack! Take your time",
 			"turn_wait_guarded": "Pretty calm over here. It's pretty reassuring",
 			"no_sp": "Out of energy? Yeah...story of my life actually",
@@ -190,7 +190,22 @@ const CHARACTERS: Dictionary ={
 		"name": "The Developer [Before: Overpacking Student]",
 		"desc": "It's me! XD I am the developer behind this game. I hope you enjoy this! If you're the reviewer or fraud team, ganbatte! :D",
 		"reactions" : {
-			
+			"greeting": "Hi, again! For real this time. Thanks for playing this far ^_^",
+			"lock_break": "Nice one! I am still proud with this since i put a lot of time for it",
+			"one_more_limit": "Whoa, fast! You're better than me playing this game",
+			"all_locks_broken": "Looks really good! Mind plating it once you're ready?",
+			"stack": "Playing it safe? Totally valid!",
+			"clash": "Yikes! If you think the clash is too bad, blame my half-awake self on 2 AM",
+			"basic_sp": "Smart move for pace yourself! Drop your shoulder for a second IRL too, okay?",
+			"basic_guard": "Smart. I amazed anyone actually guard lol. I don't actually use it",
+			"basic_heal": "I drank a lot of coffee...Seriously, drink a sip of water IRL if you haven't!",
+			"assist": "Nice save. I made this card so nobody gets stuck",
+			"turn_wait": "No rush at all. Just happy you're playing this game with me >///<",
+			"turn_wait_guarded": "Glad if guard is actually useful for you",
+			"no_sp": "Out of energy? Maybe i need to balance this later...",
+			"served": "Thanks! I am so happy when you can serve customer smoothly. I always hope your life would go smoothly :D",
+			"lose_hp": "Don't stress. I kept feeling like i didn't deserve to finish this, but here we are if u can read this...",
+			"lose_turn": "Ah, out of turns...Try again? One rough run doesn't erase all your hard works"
 		}
 	}
 }

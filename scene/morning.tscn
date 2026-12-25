@@ -1,5 +1,8 @@
 [gd_scene format=3 uid="uid://c4xvfpe7aqnvk"]
 
+[ext_resource type="Script" uid="uid://8fxtmyrospiq" path="res://script/prep_scripts/morning.gd" id="1_y27fv"]
+[ext_resource type="PackedScene" uid="uid://ct5kggbl1a6jy" path="res://scene/skill_card.tscn" id="2_dkamc"]
+
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_r8jx8"]
 
 [node name="MorningPrep" type="Control" unique_id=1953454043]
@@ -11,6 +14,8 @@ offset_left = -1.0
 offset_top = -2.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_y27fv")
+skill_card_scene = ExtResource("2_dkamc")
 
 [node name="Background" type="TextureRect" parent="." unique_id=336374835]
 layout_mode = 1
@@ -68,15 +73,22 @@ autowrap_mode = 3
 layout_mode = 2
 
 [node name="SlotCountLabel" type="Label" parent="MainMargin/MainHBox/PrepVbox" unique_id=2051773775]
+unique_name_in_owner = true
 layout_mode = 2
 text = "[Slot]"
 
 [node name="SkillGrid" type="GridContainer" parent="MainMargin/MainHBox/PrepVbox" unique_id=1439574339]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(500, 300)
 layout_mode = 2
 columns = 3
 
+[node name="SelectedDeck" type="HBoxContainer" parent="MainMargin/MainHBox/PrepVbox" unique_id=2116393551]
+unique_name_in_owner = true
+layout_mode = 2
+
 [node name="NextButton" type="Button" parent="MainMargin/MainHBox/PrepVbox" unique_id=1052097539]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(50, 80)
 layout_mode = 2
 icon = SubResource("PlaceholderTexture2D_r8jx8")

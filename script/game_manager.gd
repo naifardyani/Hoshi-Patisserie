@@ -19,6 +19,7 @@ func _start_new_game() -> void:
 	all_skills_unlocked = false
 	selected_technique_ids.clear()
 	equipped_assist_id = ""
+	go_to_morning()
 	
 func _change_scene(path: String) -> void:
 	get_tree().call_deferred("change_scene_to_file", path)
