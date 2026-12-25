@@ -275,7 +275,7 @@ const EVENT_EXPRESSION: Dictionary = {
 	"turn_wait": "talking",
 	"turn_wait_guarded": "normal",
 	"no_sp": "talking",
-	"served": "happy",
+	"served": "excited",
 	"lose_hp": "negative",
 	"lose_turn": "negative"
 }

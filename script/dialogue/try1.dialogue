@@ -1,8 +1,8 @@
 ~ start
-Nathan: [[Hi|Hello|Howdy]], this is some dialogue.
-Nathan: Here are some choices.
+Mr.Kuro: [[Hi|Hello|Baker]] Hello .
+Mr.Kuro: I heard that you're finally opening this shop. I want to give you some assistance.
 - First one
-	Nathan: You picked the first one.
+	Nathan:  one.
 - Second one
 	Nathan: You picked the second one.
 - Start again => start

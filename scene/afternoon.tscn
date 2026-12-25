@@ -1,3 +1,70 @@
 [gd_scene format=3 uid="uid://c1d87s8cfr85c"]
 
-[node name="Afternoon" type="Node2D" unique_id=717185390]
+[ext_resource type="Script" uid="uid://dghhyna0tqxbx" path="res://script/prep_scripts/afternoon.gd" id="1_flmsy"]
+[ext_resource type="Texture2D" uid="uid://vhghvdhsqlh0" path="res://assets/characters/suzu/Suzu_normal.png" id="1_x5m4u"]
+[ext_resource type="Texture2D" uid="uid://cop8h6pjiska8" path="res://assets/characters/suzu/Suzu_excited.png" id="2_flmsy"]
+[ext_resource type="Texture2D" uid="uid://bii5q6vuqli5v" path="res://assets/characters/suzu/Suzu_angry.png" id="3_n73qk"]
+
+[sub_resource type="Gradient" id="Gradient_qnwa2"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0.18131869, 0.35164836, 0.7197802, 1)
+colors = PackedColorArray(0.2434847, 0.3307196, 0.58104396, 1, 0.14213735, 0.49588805, 0.61623573, 1, 0.16583419, 0.5204995, 0.6306659, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_4813a"]
+gradient = SubResource("Gradient_qnwa2")
+
+[node name="Afternoon" type="Control" unique_id=1855354445]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_flmsy")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=226949339]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -51.0
+offset_top = -32.0
+offset_right = 1318.0
+offset_bottom = 766.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_4813a")
+
+[node name="Control" type="Control" parent="." unique_id=744927216]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="PortraitLeft" type="TextureRect" parent="Control" unique_id=209406756]
+custom_maximum_size = Vector2(280, -1)
+layout_mode = 0
+offset_left = 152.0
+offset_top = 86.0
+offset_right = 432.0
+offset_bottom = 644.0
+texture = ExtResource("1_x5m4u")
+expand_mode = 4
+stretch_mode = 5
+
+[node name="PortraitCenter" type="TextureRect" parent="Control" unique_id=1236704376]
+custom_maximum_size = Vector2(280, -1)
+layout_mode = 0
+offset_left = 496.0
+offset_top = 91.0
+offset_right = 776.0
+offset_bottom = 637.0
+texture = ExtResource("2_flmsy")
+expand_mode = 4
+stretch_mode = 5
+
+[node name="PortraitRight" type="TextureRect" parent="Control" unique_id=52002245]
+custom_maximum_size = Vector2(280, -1)
+layout_mode = 0
+offset_left = 858.0
+offset_top = 92.0
+offset_right = 1138.0
+offset_bottom = 625.0
+texture = ExtResource("3_n73qk")
+expand_mode = 4
+stretch_mode = 5

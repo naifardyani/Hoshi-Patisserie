@@ -57,18 +57,19 @@ expand_mode = 1
 unique_name_in_owner = true
 layout_mode = 3
 anchors_preset = 0
-offset_left = -46.0
-offset_right = 1309.0
-offset_bottom = 885.0
+offset_left = 25.0
+offset_top = -39.0
+offset_right = 1321.0
+offset_bottom = 846.0
 
 [node name="CustomerPortrait" type="TextureButton" parent="ParallaxRig/CustomerArea" unique_id=838469432]
 unique_name_in_owner = true
 custom_maximum_size = Vector2(320, 550)
 layout_mode = 0
-offset_left = 501.0
-offset_top = 78.0
-offset_right = 821.0
-offset_bottom = 628.0
+offset_left = 430.0
+offset_top = 126.0
+offset_right = 750.0
+offset_bottom = 676.0
 texture_normal = ExtResource("6_p56j5")
 stretch_mode = 5
 
@@ -167,15 +168,17 @@ layout_mode = 2
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = -1
-offset_left = 50.0
-offset_top = 402.0
-offset_right = 300.0
-offset_bottom = 551.0
+offset_left = 29.0
+offset_top = 209.0
+offset_right = 391.0
+offset_bottom = 348.0
 
 [node name="TextureRect" type="TextureRect" parent="ParallaxRig/CounterLayer/StatusPanel" unique_id=173321452]
+custom_maximum_size = Vector2(320, 200)
 layout_mode = 2
 texture = SubResource("AtlasTexture_4813a")
-expand_mode = 4
+expand_mode = 3
+stretch_mode = 2
 
 [node name="StatusVBox" type="VBoxContainer" parent="ParallaxRig/CounterLayer/StatusPanel" unique_id=429147734]
 propagate_maximum_size = false
@@ -254,17 +257,17 @@ offset_bottom = 54.0
 unique_name_in_owner = true
 anchors_preset = 0
 offset_left = -28.0
-offset_top = 615.0
+offset_top = 563.0
 offset_right = 1265.0
 offset_bottom = 1092.0
 mouse_filter = 1
 
 [node name="DeckSwitcher" type="HBoxContainer" parent="HandHUD" unique_id=1042753339]
 layout_mode = 0
-offset_left = 117.0
-offset_top = -342.0
-offset_right = 364.0
-offset_bottom = -276.0
+offset_left = 63.0
+offset_top = -400.0
+offset_right = 416.0
+offset_bottom = -354.0
 alignment = 1
 
 [node name="PrevHint" type="Label" parent="HandHUD/DeckSwitcher" unique_id=1946197380]
@@ -295,10 +298,10 @@ text = "Next"
 [node name="CardViewport" type="Control" parent="HandHUD" unique_id=1101656391]
 unique_name_in_owner = true
 anchors_preset = 0
-offset_left = 76.0
-offset_top = -228.0
-offset_right = 1244.0
-offset_bottom = 89.0
+offset_left = -50.0
+offset_top = -215.0
+offset_right = 1384.0
+offset_bottom = 333.0
 
 [node name="TechniqueDeck" type="HBoxContainer" parent="HandHUD/CardViewport" unique_id=863366342]
 unique_name_in_owner = true
@@ -325,10 +328,10 @@ mouse_filter = 2
 [node name="AssistDeck" type="HBoxContainer" parent="HandHUD/CardViewport" unique_id=1481309740]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 254.0
-offset_top = 132.0
-offset_right = 466.0
-offset_bottom = 368.0
+offset_left = 147.0
+offset_top = 68.0
+offset_right = 471.0
+offset_bottom = 365.0
 
 [node name="SabotageLayer" type="Control" parent="." unique_id=399555107]
 anchors_preset = 0
