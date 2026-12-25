@@ -253,6 +253,34 @@ func set_customer_character(char_id: String) -> void:
 	_reset_portrait_transform()
 	_active_portraits = _portrait_map.get(char_id, null) as CharacterPortraitSet
 
+func set_customer_expression(expression: String) -> void:
+	if _active_portraits == null:
+		customer_portrait.texture_normal = null
+		return
+	
+	var tex: Texture2D = _active_portraits.get_sprite(expression)
+	customer_portrait.texture_normal = tex
+	_reset_portrait_transform()
+	if expression == "normal" or expression == "talking":
+		return
+	
+	customer_portrait.pivot_offset = Vector2(customer_portrait.size.x * 0.5, customer_portrait.size.y)
+	_portrait_tween = create_tween()
+	
+	match expression:
+		"happy", "excited":
+			var squash: Vector2 = Vector2(1.06, 0.93)
+			customer_portrait.scale = squash
+			_portrait_tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+			_portrait_tween.tween_property(customer_portrait, "scale", Vector2.ONE, 0.2)
+		"negative":
+			_portrait_base_x = customer_portrait.position.x
+			_has_portrait_base = true
+			_portrait_tween.tween_property(customer_portrait, "position:x", _portrait_base_x - 6.0, 0.4)
+			_portrait_tween.tween_property(customer_portrait, "position:x", _portrait_base_x + 6.0, 0.4)
+			_portrait_tween.tween_property(customer_portrait, "position:x", _portrait_base_x, 0.05)
+			_portrait_tween.tween_callback(func() -> void: _has_portrait_base = false)
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	_deck = [technique_deck, basic_deck, assist_deck]

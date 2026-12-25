@@ -210,6 +210,7 @@ func _announce_customer() -> void:
 	var customer: Dictionary = queue.current()
 	_current_char_id = str(customer.get("id",))
 	
+	view.set_customer_character(_current_char_id)
 	view.set_customer_info(
 		CustomerDatabase.get_display_name(_current_char_id),
 		CustomerDatabase.get_display_desc(_current_char_id),
@@ -219,6 +220,7 @@ func _announce_customer() -> void:
 	
 func _react(event_key: String) -> void:
 	view.set_reaction(CustomerDatabase.get_line(_current_char_id, event_key, _day))
+	view.set_customer_expression(CustomerDatabase.get_expression(event_key))
 
 #Customer turn [LATER ADD MORE CUS ATTACK]
 func _end_player_turn() -> void:
