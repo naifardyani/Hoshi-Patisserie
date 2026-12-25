@@ -29,19 +29,26 @@ var craving_locks: Array[Dictionary] = [
 
 #take data skill from skill_database.gd
 #[TESTING] technique can be get/all
-var technique_skills: Array[Dictionary] =  SkillDatabase.get_all_technique()
+var technique_skills: Array[Dictionary]
 var basic_skills: Array[Dictionary] =  SkillDatabase.get_basic_actions()
 var assist_skills: Array[Dictionary] =  SkillDatabase.get_assist_cards() 
 
 #ALL ABT MAIN BATTLE LOGIC
 func _start_battle() -> void:
-	stats = BattleStats.new()
-	add_child(stats)
+	if stats == null:
+		stats = BattleStats.new()
+		add_child(stats)
+	
+	_day = GameManager.current_day
+	technique_skills = _resolve_techniques_for_night()
+	active_deck_index = -1
+	view.populate_decks(technique_skills, basic_skills, assist_skills)
+	view.close_all_decks()
 	
 	var night_data: Dictionary = NightDatabase.get_night(_day)
 	stats.reset_night(int(night_data.get("turn_limit", 7)))
 	
-	#[TESTING] : sec param control how much cus that night
+	#[TESTING] : sec param control how much cus that night, -1 to get all cus
 	queue = CustomerQueue.new(NightDatabase.get_customer_for_battle(_day, -1))
 	
 	is_guarding = false
@@ -55,6 +62,27 @@ func _start_battle() -> void:
 	
 	_refresh_ui()
 	_announce_customer()
+
+func _resolve_techniques_for_night() -> Array[Dictionary]:
+	var all_skills: Array[Dictionary] = SkillDatabase.get_all_technique()
+	
+	if GameManager.all_skills_unlocked:
+		return all_skills
+	 
+	#Testing Fallback if i direclty testing battle without morning prep
+	if GameManager.selected_technique_ids.is_empty():
+		return SkillDatabase.get_equipped_technique()
+	
+	var by_id: Dictionary ={}
+	for skill: Dictionary in all_skills:
+		by_id[str(skill.get("id"))] = skill
+	
+	var chosen: Array[Dictionary] = []
+	for skill_id: String in GameManager.selected_technique_ids:
+		if by_id.has(skill_id):
+			chosen.append(by_id[skill_id] as Dictionary)
+	
+	return chosen if not chosen.is_empty() else SkillDatabase.get_equipped_technique()
 
 func _use_technique(data: Dictionary) -> void:
 	var cost: int = int(data.get("sp", 0))

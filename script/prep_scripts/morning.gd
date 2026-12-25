@@ -68,7 +68,6 @@ func _equip_cards(card: SkillCard, skill_id: String) -> void:
 	
 	_refresh_card_visuals()
 	_refresh_status()
-	print("[EQUIPPED] ids=", _selected_ids, " | slot=", slot_count_label.text)
 	
 	if _selected_ids.size() >= _required_slots:
 		next_button.call_deferred("grab_focus")
@@ -106,7 +105,6 @@ func _restore_grid_order(card: SkillCard, skill_id: String) -> void:
 
 func _on_card_activated(card: SkillCard) -> void:
 	var skill_id: String = str(card.skill_data.get("id"))
-	print("[CLICK] id= ", skill_id, " | parent= ", card.get_parent().name, " | ids= ", _selected_ids)
 	if card.get_parent() == selected_deck:
 		_unequip_card(card, skill_id)
 	else: 
@@ -150,7 +148,7 @@ func _refresh_card_visuals() -> void:
 
 func _on_next_pressed() -> void:
 	GameManager.selected_technique_ids = _selected_ids.duplicate()
-	GameManager.go_to_afternoon()
+	GameManager.go_to_night() #[FOR TESTING DIRECTLY GO TO NIGHT, LATER CHANGE TO AFTERNOON]
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
