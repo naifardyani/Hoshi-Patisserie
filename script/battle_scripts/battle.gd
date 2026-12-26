@@ -226,18 +226,18 @@ func _react(event_key: String) -> void:
 func _end_player_turn() -> void:
 	is_player_turn = false
 	_refresh_ui()
-	
+
 	await get_tree().create_timer(0.8).timeout
 	if _battle_over:
 		return
-		
+
 	var dmg: int = BattleConfig.CUSTOMER_STRESS_HP
 	if is_guarding:
 		dmg = int(round(float(dmg) * (1.0 - _guard_reduction)))
 		_react("guard")
 	else:
 		_set_message("Got normal damage")
-		
+
 	is_guarding = false
 	_guard_reduction = 0.0
 	stats.change_hp(-dmg)
@@ -312,6 +312,21 @@ func _close_deck() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if is_player_turn and active_deck_index != -1 and event.is_action_pressed("ui_cancel"):
 		_close_deck()
+	
+	if event is InputEvent and event.pressed and not event.echo:
+		match event.keycode:
+			KEY_1:
+				_switch_deck(SkillDatabase.CardType.TECHNIQUE)
+			KEY_2:
+				_switch_deck(SkillDatabase.CardType.BASIC)
+			KEY_3:
+				_switch_deck(SkillDatabase.CardType.ASSIST)
+			KEY_Q:
+				var prev_idx : int = 0 if active_deck_index < 0 else posmod(active_deck_index - 1, DECK_COUNT)
+				_switch_deck(prev_idx)
+			KEY_E:
+				var next_idx : int = 0 if active_deck_index < 0 else posmod(active_deck_index + 1, DECK_COUNT)
+				_switch_deck(next_idx)
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
