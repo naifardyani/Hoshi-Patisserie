@@ -45,10 +45,10 @@ offset_bottom = 780.0
 
 [node name="TextureRect" type="TextureRect" parent="ParallaxRig/BackgroundLayer" unique_id=2077500599]
 layout_mode = 0
-offset_left = -129.0
-offset_top = -69.0
-offset_right = 1416.0
-offset_bottom = 669.0
+offset_left = -188.0
+offset_top = -109.0
+offset_right = 1522.0
+offset_bottom = 702.0
 texture = ExtResource("6_ougy3")
 expand_mode = 2
 stretch_mode = 5
@@ -58,7 +58,7 @@ unique_name_in_owner = true
 layout_mode = 3
 anchors_preset = 0
 offset_left = 25.0
-offset_top = -13.0
+offset_top = -19.0
 offset_right = 1269.0
 offset_bottom = 375.0
 
@@ -129,10 +129,10 @@ offset_bottom = 40.0
 
 [node name="CounterTable" type="TextureRect" parent="ParallaxRig/CounterLayer" unique_id=1254170878]
 layout_mode = 0
-offset_left = -168.0
-offset_top = 425.0
-offset_right = 1456.0
-offset_bottom = 1048.0
+offset_left = -392.0
+offset_top = 430.0
+offset_right = 1720.0
+offset_bottom = 1428.0
 texture = ExtResource("2_ffp3s")
 
 [node name="PlatingBoard" type="PanelContainer" parent="ParallaxRig/CounterLayer" unique_id=1398693346]
@@ -323,24 +323,24 @@ offset_left = 144.0
 offset_top = 65.0
 offset_right = 197.88397
 offset_bottom = -170.80402
-alignment = 1
 
 [node name="BasicDeck" type="HBoxContainer" parent="HandHUD/CardViewport" unique_id=1278803724]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 1221.0
-offset_top = 156.0
-offset_right = 1676.0
-offset_bottom = 393.0
+offset_left = 870.0
+offset_top = 101.0
+offset_right = 1325.0
+offset_bottom = 338.0
 mouse_filter = 2
 
 [node name="AssistDeck" type="HBoxContainer" parent="HandHUD/CardViewport" unique_id=1481309740]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 531.0
-offset_top = 63.0
-offset_right = 855.0
-offset_bottom = 360.0
+offset_left = 562.0
+offset_top = 52.0
+offset_right = 886.0
+offset_bottom = 349.0
+alignment = 1
 
 [node name="SabotageLayer" type="Control" parent="." unique_id=399555107]
 anchors_preset = 0

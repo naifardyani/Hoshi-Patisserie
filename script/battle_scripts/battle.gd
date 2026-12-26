@@ -6,6 +6,7 @@ const DECK_COUNT: int = 3
 var stats : BattleStats
 var queue : CustomerQueue
 @onready var view : BattleView = %BattleView
+@onready var parallax: BattleParallax = %ParallaxRig
 
 var is_guarding: bool = false
 var _guard_reduction: float = 0.0
@@ -100,6 +101,7 @@ func _use_technique(data: Dictionary) -> void:
 		last_flavor = BattleConfig. NEUTRAL_FLAVOR
 		_refresh_ui()
 		_react("clash")
+		parallax.shake()
 		if not _check_lose_condition():
 			_end_player_turn()
 		return
