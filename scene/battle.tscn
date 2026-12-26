@@ -2,14 +2,14 @@
 
 [ext_resource type="Script" uid="uid://dr8e4ej4p6xkr" path="res://script/battle_scripts/battle.gd" id="1_0okv5"]
 [ext_resource type="Script" uid="uid://bm5l1lf2agayd" path="res://script/battle_scripts/battle_view.gd" id="2_ebedk"]
-[ext_resource type="Texture2D" uid="uid://bcjgd8pi7uqhv" path="res://assets/battle/table_perspective.png" id="2_ffp3s"]
 [ext_resource type="PackedScene" uid="uid://ct5kggbl1a6jy" path="res://scene/skill_card.tscn" id="2_soyo5"]
 [ext_resource type="Script" uid="uid://lo8bmuvwquas" path="res://script/resource_script/character_portrait_set.gd" id="4_p56j5"]
 [ext_resource type="Resource" uid="uid://4pypovqpaco4" path="res://assets/characters/chara_tres/suzu_sprites.tres" id="5_ougy3"]
 [ext_resource type="Script" uid="uid://dka3b3c21grh8" path="res://script/battle_scripts/battle_parallax.gd" id="6_bdn7b"]
-[ext_resource type="Texture2D" uid="uid://3m0acvf342qk" path="res://assets/background/Night_Background_simple.png" id="6_ougy3"]
 [ext_resource type="Texture2D" uid="uid://vhghvdhsqlh0" path="res://assets/characters/suzu/Suzu_normal.png" id="6_p56j5"]
-[ext_resource type="Texture2D" uid="uid://c0vnm7han4qj6" path="res://assets/battle/Status_board.png" id="9_ougy3"]
+[ext_resource type="Texture2D" uid="uid://rex6cr52puo6" path="res://assets/background/Night_Background(Gradient).png" id="7_bdn7b"]
+[ext_resource type="Texture2D" uid="uid://c2cgjjlmrvy58" path="res://assets/battle/table_rev.png" id="9_bdn7b"]
+[ext_resource type="Texture2D" uid="uid://crpjxvaxu5pip" path="res://assets/battle/status_board_rev.png" id="10_bdn7b"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_0iwki"]
 
@@ -34,6 +34,8 @@ portrait_sets = Array[ExtResource("4_p56j5")]([ExtResource("5_ougy3")])
 [node name="ParallaxRig" type="Parallax2D" parent="." unique_id=1676591861]
 unique_name_in_owner = true
 script = ExtResource("6_bdn7b")
+tilt_duration = 0.3
+customer_tilt_scale = Vector2(0.9, 0.9)
 
 [node name="BackgroundLayer" type="Control" parent="ParallaxRig" unique_id=649870789]
 unique_name_in_owner = true
@@ -45,12 +47,11 @@ offset_bottom = 780.0
 
 [node name="TextureRect" type="TextureRect" parent="ParallaxRig/BackgroundLayer" unique_id=2077500599]
 layout_mode = 0
-offset_left = -188.0
-offset_top = -109.0
-offset_right = 1522.0
-offset_bottom = 702.0
-texture = ExtResource("6_ougy3")
-expand_mode = 2
+offset_left = -248.0
+offset_top = -239.0
+offset_right = 1514.0
+offset_bottom = 629.0
+texture = ExtResource("7_bdn7b")
 stretch_mode = 5
 
 [node name="CustomerArea" type="Control" parent="ParallaxRig" unique_id=1334319346]
@@ -66,10 +67,10 @@ offset_bottom = 375.0
 unique_name_in_owner = true
 custom_maximum_size = Vector2(320, 550)
 layout_mode = 0
-offset_left = 430.0
-offset_top = 126.0
-offset_right = 750.0
-offset_bottom = 676.0
+offset_left = 459.0
+offset_top = 116.0
+offset_right = 779.0
+offset_bottom = 666.0
 texture_normal = ExtResource("6_p56j5")
 stretch_mode = 5
 
@@ -129,18 +130,21 @@ offset_bottom = 40.0
 
 [node name="CounterTable" type="TextureRect" parent="ParallaxRig/CounterLayer" unique_id=1254170878]
 layout_mode = 0
-offset_left = -392.0
-offset_top = 430.0
-offset_right = 1720.0
-offset_bottom = 1428.0
-texture = ExtResource("2_ffp3s")
+offset_left = -565.0
+offset_top = 347.0
+offset_right = 1985.0
+offset_bottom = 1131.0
+mouse_filter = 2
+texture = ExtResource("9_bdn7b")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="PlatingBoard" type="PanelContainer" parent="ParallaxRig/CounterLayer" unique_id=1398693346]
 layout_mode = 0
-offset_left = 445.0
-offset_top = 433.0
-offset_right = 817.0
-offset_bottom = 585.0
+offset_left = 451.0
+offset_top = 408.0
+offset_right = 885.0
+offset_bottom = 570.0
 
 [node name="BoardVBox" type="VBoxContainer" parent="ParallaxRig/CounterLayer/PlatingBoard" unique_id=458771954]
 layout_mode = 2
@@ -167,33 +171,35 @@ layout_mode = 2
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = -1
-offset_left = 33.0
-offset_top = 230.0
-offset_right = 465.0
-offset_bottom = 635.0
+offset_left = 5.0
+offset_top = 307.0
+offset_right = 461.0
+offset_bottom = 658.0
 theme_override_styles/panel = SubResource("StyleBoxEmpty_mbgjm")
 
 [node name="TextureRect" type="TextureRect" parent="ParallaxRig/CounterLayer/StatusPanel" unique_id=173321452]
 layout_mode = 2
-texture = ExtResource("9_ougy3")
+texture = ExtResource("10_bdn7b")
 expand_mode = 1
 stretch_mode = 5
 
 [node name="TurnLabel" type="Label" parent="ParallaxRig/CounterLayer/StatusPanel/TextureRect" unique_id=698446822]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 326.0
-offset_top = 172.0
-offset_right = 416.0
-offset_bottom = 209.0
+offset_left = 334.0
+offset_top = 252.0
+offset_right = 408.0
+offset_bottom = 294.0
+offset_transform_enabled = true
+offset_transform_rotation = 0.08726646
 text = "turn"
 
 [node name="MarginContainer" type="MarginContainer" parent="ParallaxRig/CounterLayer/StatusPanel/TextureRect" unique_id=820520021]
 layout_mode = 0
-offset_left = 59.0
-offset_top = 159.0
-offset_right = 295.0
-offset_bottom = 314.0
+offset_left = 94.0
+offset_top = 114.0
+offset_right = 319.0
+offset_bottom = 263.0
 
 [node name="StatusVBox" type="VBoxContainer" parent="ParallaxRig/CounterLayer/StatusPanel/TextureRect/MarginContainer" unique_id=429147734]
 propagate_maximum_size = false
@@ -218,10 +224,10 @@ layout_mode = 2
 [node name="FinisherButton" type="Button" parent="ParallaxRig/CounterLayer" unique_id=1028517694]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 1052.0
-offset_top = 299.0
-offset_right = 1266.0
-offset_bottom = 391.0
+offset_left = 1001.0
+offset_top = 419.0
+offset_right = 1226.0
+offset_bottom = 515.0
 text = "Finisher Button"
 
 [node name="TopBar" type="Control" parent="." unique_id=333537982]
@@ -243,12 +249,18 @@ text = "[day]"
 
 [node name="SatisfactionBar" type="ProgressBar" parent="TopBar" unique_id=1420387549]
 unique_name_in_owner = true
-layout_mode = 0
-offset_left = 457.0
-offset_top = 33.0
-offset_right = 796.0
-offset_bottom = 60.0
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.14285715
+anchor_right = 0.53806907
+anchor_bottom = 0.2747253
+offset_left = -169.5
+offset_right = 169.5
+offset_bottom = 27.0
+grow_horizontal = 2
 show_percentage = false
+metadata/_edit_use_anchors_ = true
 
 [node name="SatisfactionLabel" type="Label" parent="TopBar/SatisfactionBar" unique_id=1487015059]
 unique_name_in_owner = true
@@ -312,6 +324,7 @@ offset_left = -50.0
 offset_top = -215.0
 offset_right = 1384.0
 offset_bottom = 333.0
+mouse_filter = 2
 
 [node name="TechniqueDeck" type="HBoxContainer" parent="HandHUD/CardViewport" unique_id=863366342]
 unique_name_in_owner = true

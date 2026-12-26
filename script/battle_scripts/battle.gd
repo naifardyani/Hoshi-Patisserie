@@ -304,12 +304,16 @@ func _switch_deck(target: int) -> void:
 	if target == active_deck_index:
 		_close_deck()
 		return
+	var was_closed: bool = (active_deck_index == -1) 
 	active_deck_index =  target
 	view.slide_to_deck(active_deck_index, true)
+	if was_closed:
+		parallax.set_tilt(true)
 
 func _close_deck() -> void:
 	active_deck_index = -1
 	view.close_all_decks()
+	parallax.set_tilt(false)
 	
 func _unhandled_input(event: InputEvent) -> void:
 	if is_player_turn and active_deck_index != -1 and event.is_action_pressed("ui_cancel"):

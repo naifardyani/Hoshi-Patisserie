@@ -39,8 +39,6 @@ signal custommer_pressed
 @onready var customer_name_label: Label = %CustomerNameLabel
 @onready var customer_desc_label: Label = %CustomerDescLabel
 
-@onready var parallax: BattleParallax = %ParallaxRig
-
 var _deck: Array[HBoxContainer] = []
 var _tabs: Array[Button] = []
 var _current_deck_index : int = -1
@@ -130,8 +128,6 @@ func slide_to_deck(deck_index: int, animate: bool) -> void:
 				_deck[i].position.x = _deck_home_x[i]
 	)
 	
-	parallax.set_tilt(true)
-	
 	_focus_first_card(incoming)
 
 func close_all_decks() -> void:
@@ -150,7 +146,6 @@ func close_all_decks() -> void:
 		_deck[i].visible = false
 		_deck[i].position.x = _deck_home_x[i]
 	_update_tab_visual(-1)
-	parallax.set_tilt(false)
 
 # --- HUD ---
 func update_stats(stats: BattleStats) -> void:

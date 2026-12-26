@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://3m0acvf342qk"
-path="res://.godot/imported/Night_Background_simple.png-498359b1d2495d7c38dfdd8b642e2149.ctex"
+uid="uid://rex6cr52puo6"
+path="res://.godot/imported/Night_Background(Gradient).png-be5d8c0c9fc84ae5f9a7b99a2a76eb01.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/background/Night_Background_simple.png"
-dest_files=["res://.godot/imported/Night_Background_simple.png-498359b1d2495d7c38dfdd8b642e2149.ctex"]
+source_file="res://assets/background/Night_Background(Gradient).png"
+dest_files=["res://.godot/imported/Night_Background(Gradient).png-be5d8c0c9fc84ae5f9a7b99a2a76eb01.ctex"]
 
 [params]
 
