@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bdux6k0vvrj1t"
-path="res://.godot/imported/Customer Dummy.png-6b951d52655ea1c1e0a21499ba7d7a41.ctex"
+uid="uid://tw82i1c6dk5k"
+path="res://.godot/imported/satisBar_under.png-f6257351c8a487ed1b6c6160e7746452.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/battle/Customer Dummy.png"
-dest_files=["res://.godot/imported/Customer Dummy.png-6b951d52655ea1c1e0a21499ba7d7a41.ctex"]
+source_file="res://assets/battle/satisfaction_bar/satisBar_under.png"
+dest_files=["res://.godot/imported/satisBar_under.png-f6257351c8a487ed1b6c6160e7746452.ctex"]
 
 [params]
 

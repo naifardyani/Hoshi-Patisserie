@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bcjgd8pi7uqhv"
-path="res://.godot/imported/table_perspective.png-3a823e03197a07cdfd4278eedd27782b.ctex"
+uid="uid://xrgbhe4ecdbx"
+path="res://.godot/imported/Subtract.png-cf6b9fb83e4bb7d73f6a2ea6e74ef703.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/battle/table_perspective.png"
-dest_files=["res://.godot/imported/table_perspective.png-3a823e03197a07cdfd4278eedd27782b.ctex"]
+source_file="res://assets/battle/satisfaction_bar/Subtract.png"
+dest_files=["res://.godot/imported/Subtract.png-cf6b9fb83e4bb7d73f6a2ea6e74ef703.ctex"]
 
 [params]
 

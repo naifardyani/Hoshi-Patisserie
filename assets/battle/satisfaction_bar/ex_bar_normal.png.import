@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://kkq0a4wjkbu2"
-path="res://.godot/imported/stats_board.png-5ddf03f2a3c0f3e148f73e99947fe20a.ctex"
+uid="uid://blixrsavamfm0"
+path="res://.godot/imported/ex_bar_normal.png-6e5dc07acea5fba4e5e57f39915c96ef.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/battle/stats_board.png"
-dest_files=["res://.godot/imported/stats_board.png-5ddf03f2a3c0f3e148f73e99947fe20a.ctex"]
+source_file="res://assets/battle/satisfaction_bar/ex_bar_normal.png"
+dest_files=["res://.godot/imported/ex_bar_normal.png-6e5dc07acea5fba4e5e57f39915c96ef.ctex"]
 
 [params]
 

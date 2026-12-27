@@ -10,6 +10,11 @@
 [ext_resource type="Texture2D" uid="uid://rex6cr52puo6" path="res://assets/background/Night_Background(Gradient).png" id="7_bdn7b"]
 [ext_resource type="Texture2D" uid="uid://c2cgjjlmrvy58" path="res://assets/battle/table_rev.png" id="9_bdn7b"]
 [ext_resource type="Texture2D" uid="uid://crpjxvaxu5pip" path="res://assets/battle/status_board_rev.png" id="10_bdn7b"]
+[ext_resource type="Texture2D" uid="uid://tw82i1c6dk5k" path="res://assets/battle/satisfaction_bar/satisBar_under.png" id="11_5mh2w"]
+[ext_resource type="Texture2D" uid="uid://xrgbhe4ecdbx" path="res://assets/battle/satisfaction_bar/Subtract.png" id="12_ef046"]
+[ext_resource type="Texture2D" uid="uid://dh7l2kb2f6ehj" path="res://assets/battle/satisfaction_bar/satisBar_progress.png" id="12_o18kk"]
+[ext_resource type="Texture2D" uid="uid://5vakmahb853c" path="res://assets/battle/satisfaction_bar/ex_bar_happy.png" id="14_ef046"]
+[ext_resource type="Texture2D" uid="uid://blixrsavamfm0" path="res://assets/battle/satisfaction_bar/ex_bar_normal.png" id="15_8a02m"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_0iwki"]
 
@@ -77,10 +82,10 @@ stretch_mode = 5
 [node name="ReactionBubble" type="PanelContainer" parent="ParallaxRig/CustomerArea" unique_id=794969506]
 layout_mode = 1
 anchors_preset = -1
-offset_left = 270.0
-offset_top = 119.0
-offset_right = 475.0
-offset_bottom = 189.0
+offset_left = 170.0
+offset_top = 184.0
+offset_right = 430.0
+offset_bottom = 292.0
 
 [node name="ReactionLabel" type="Label" parent="ParallaxRig/CustomerArea/ReactionBubble" unique_id=653613523]
 unique_name_in_owner = true
@@ -92,10 +97,10 @@ autowrap_mode = 3
 [node name="CustomerInfoPanel" type="PanelContainer" parent="ParallaxRig/CustomerArea" unique_id=1541395569]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 862.0
-offset_top = 90.0
-offset_right = 1056.0
-offset_bottom = 332.0
+offset_left = 826.0
+offset_top = 177.0
+offset_right = 1035.0
+offset_bottom = 395.0
 
 [node name="InfoVBox" type="VBoxContainer" parent="ParallaxRig/CustomerArea/CustomerInfoPanel" unique_id=162855952]
 layout_mode = 2
@@ -129,6 +134,7 @@ offset_right = 40.0
 offset_bottom = 40.0
 
 [node name="CounterTable" type="TextureRect" parent="ParallaxRig/CounterLayer" unique_id=1254170878]
+self_modulate = Color(1, 0.92697775, 0.89459085, 1)
 layout_mode = 0
 offset_left = -565.0
 offset_top = 347.0
@@ -247,20 +253,44 @@ offset_bottom = 63.0
 layout_mode = 2
 text = "[day]"
 
-[node name="SatisfactionBar" type="ProgressBar" parent="TopBar" unique_id=1420387549]
+[node name="CustomerQueueRow" type="HBoxContainer" parent="TopBar" unique_id=399847721]
+layout_mode = 0
+offset_left = 966.0
+offset_top = 14.0
+offset_right = 1006.0
+offset_bottom = 54.0
+
+[node name="SatisfactionBar" type="TextureProgressBar" parent="TopBar" unique_id=647107535]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.5
-anchor_top = 0.14285715
-anchor_right = 0.53806907
-anchor_bottom = 0.2747253
-offset_left = -169.5
-offset_right = 169.5
-offset_bottom = 27.0
-grow_horizontal = 2
-show_percentage = false
+anchor_left = 0.3265306
+anchor_top = 0.34065935
+anchor_right = 0.3265306
+anchor_bottom = 0.34065935
+offset_right = 500.0
+offset_bottom = 81.0
+offset_transform_enabled = true
+texture_under = ExtResource("11_5mh2w")
+texture_over = ExtResource("12_ef046")
+texture_progress = ExtResource("12_o18kk")
+texture_progress_offset = Vector2(-3, 0)
 metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect2" type="TextureRect" parent="TopBar/SatisfactionBar" unique_id=921143351]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -66.0
+offset_bottom = 56.0
+grow_horizontal = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -10)
+offset_transform_scale = Vector2(0.8, 0.8)
+texture = ExtResource("14_ef046")
+expand_mode = 1
+stretch_mode = 3
 
 [node name="SatisfactionLabel" type="Label" parent="TopBar/SatisfactionBar" unique_id=1487015059]
 unique_name_in_owner = true
@@ -268,12 +298,16 @@ layout_mode = 0
 offset_right = 40.0
 offset_bottom = 23.0
 
-[node name="CustomerQueueRow" type="HBoxContainer" parent="TopBar" unique_id=399847721]
-layout_mode = 0
-offset_left = 966.0
-offset_top = 14.0
-offset_right = 1006.0
-offset_bottom = 54.0
+[node name="TextureRect" type="TextureRect" parent="TopBar/SatisfactionBar" unique_id=587712480]
+layout_mode = 1
+offset_left = -30.0
+offset_top = -10.0
+offset_right = 20.0
+offset_bottom = 60.0
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("15_8a02m")
+expand_mode = 1
+stretch_mode = 3
 
 [node name="HandHUD" type="Control" parent="." unique_id=1002841666]
 unique_name_in_owner = true
@@ -285,6 +319,7 @@ offset_bottom = 1092.0
 mouse_filter = 1
 
 [node name="DeckSwitcher" type="HBoxContainer" parent="HandHUD" unique_id=1042753339]
+visible = false
 layout_mode = 0
 offset_left = 63.0
 offset_top = -400.0

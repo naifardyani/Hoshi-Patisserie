@@ -65,3 +65,6 @@ layout_mode = 2
 [node name="TagLabel" type="Label" parent="CardVBox/TagHeader" unique_id=1799470868]
 layout_mode = 2
 text = "[Flavorrr]"
+
+[node name="DescLabel" type="Label" parent="CardVBox" unique_id=195983368]
+layout_mode = 2

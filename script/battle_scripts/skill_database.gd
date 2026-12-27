@@ -87,7 +87,7 @@ const BASIC_ACTIONS: Array[Dictionary] = [
 	"tag": "NEUTRAL",
 	"sp": 15,
 	"effect_value": 0.6,
-	"badge": "-60% Damage Taken",
+	"badge": "0 SP",
 	"desc": "Anticipate yourself for harsh complaints. Recover"
 },
 {
@@ -96,7 +96,7 @@ const BASIC_ACTIONS: Array[Dictionary] = [
 	"tag": "NEUTRAL",
 	"sp": 0,
 	"effect_value": 25,
-	"badge": "+25 SP",
+	"badge": "+25 HP",
 	"desc": "Get nervous? Sip chamomile to calm yourself first! Add +25 Craft SP"
 }
 ]
