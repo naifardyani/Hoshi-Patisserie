@@ -279,6 +279,7 @@ func _refresh_ui() -> void:
 	view.update_stats(stats)
 	view.set_last_flavor(last_flavor)
 	view.render_locks(queue.locks)
+	view.set_assist_available(not assist_used)
 	view.set_finisher_enabled(is_player_turn and not _battle_over and not _is_serving and queue.all_lock_broken())
 
 func _set_message(text: String) -> void:
@@ -299,7 +300,9 @@ func _on_card_activated(card: SkillCard) -> void:
 			_use_assist(card.skill_data)
 
 func _switch_deck(target: int) -> void:
-	if not is_player_turn:
+	if not is_player_turn or _battle_over or _is_serving:
+		return
+	if target == SkillDatabase.CardType.ASSIST and assist_used:
 		return
 	if target == active_deck_index:
 		_close_deck()
@@ -310,29 +313,49 @@ func _switch_deck(target: int) -> void:
 	if was_closed:
 		parallax.set_tilt(true)
 
+func _get_available_decks() -> Array[int]:
+	if assist_used:
+		return [SkillDatabase.CardType.TECHNIQUE, SkillDatabase.CardType.BASIC]
+	return [
+		SkillDatabase.CardType.TECHNIQUE,
+		SkillDatabase.CardType.ASSIST,
+		SkillDatabase.CardType.BASIC,
+	]
+
+func _cycle_deck(step: int) -> void:
+	if not is_player_turn or _battle_over or _is_serving:
+		return
+	var available: Array[int] = _get_available_decks()
+	if active_deck_index == -1:
+		_switch_deck(available[0] if step > 0 else available[available.size() - 1])
+		return
+	var cur_pos: int = available.find(active_deck_index)
+	if cur_pos == -1:
+		_switch_deck(available[0])
+		return
+	_switch_deck(available[posmod(cur_pos + step, available.size())])
+
 func _close_deck() -> void:
 	active_deck_index = -1
 	view.close_all_decks()
 	parallax.set_tilt(false)
 	
 func _unhandled_input(event: InputEvent) -> void:
-	if is_player_turn and active_deck_index != -1 and event.is_action_pressed("ui_cancel"):
+	if not is_player_turn or _battle_over or _is_serving:
+		return
+	if active_deck_index != -1 and event.is_action_pressed("ui_cancel"):
 		_close_deck()
-	
-	if event is InputEvent and event.pressed and not event.echo:
-		match event.keycode:
-			KEY_1:
-				_switch_deck(SkillDatabase.CardType.TECHNIQUE)
-			KEY_2:
-				_switch_deck(SkillDatabase.CardType.BASIC)
-			KEY_3:
-				_switch_deck(SkillDatabase.CardType.ASSIST)
-			KEY_Q:
-				var prev_idx : int = 0 if active_deck_index < 0 else posmod(active_deck_index - 1, DECK_COUNT)
-				_switch_deck(prev_idx)
-			KEY_E:
-				var next_idx : int = 0 if active_deck_index < 0 else posmod(active_deck_index + 1, DECK_COUNT)
-				_switch_deck(next_idx)
+		return
+	if event is InputEventKey and event.pressed and not event.echo:
+		if event.keycode == KEY_Q:
+			_cycle_deck(1)
+		elif event.keycode == KEY_E:
+			_cycle_deck(-1)
+	elif event is InputEventJoypadButton and event.pressed:
+		if event.button_index == JOY_BUTTON_LEFT_SHOULDER:
+			_cycle_deck(-1)
+		elif event.button_index == JOY_BUTTON_RIGHT_SHOULDER:
+			_cycle_deck(1)
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

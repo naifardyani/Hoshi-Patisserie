@@ -2,6 +2,8 @@ class_name BattleView
 extends Node
 
 @export var skill_card_scene: PackedScene
+@export var enter_duration: float = 0.18
+@export var exit_duration: float = 0.14
 @export var portrait_sets: Array[CharacterPortraitSet] = []
 
 #signals to battle.gd
@@ -63,8 +65,8 @@ var basic_skills: Array[Dictionary] =  SkillDatabase.get_basic_actions()
 # AFTER THIS ALL ABT CARDS UI/UX BEHAVIOUR
 func populate_decks(techniques: Array[Dictionary], basics: Array[Dictionary], assist: Array[Dictionary]) -> void:
 	_spawn_deck(technique_deck, techniques, SkillDatabase.CardType.TECHNIQUE)
-	_spawn_deck(basic_deck, basics, SkillDatabase.CardType.BASIC)
 	_spawn_deck(assist_deck, assist, SkillDatabase.CardType.ASSIST)
+	_spawn_deck(basic_deck, basics, SkillDatabase.CardType.BASIC)
 
 func set_assist_available(available: bool) -> void:
 	_assist_available = available
@@ -84,9 +86,12 @@ func set_assist_available(available: bool) -> void:
 func slide_to_deck(deck_index: int, animate: bool) -> void:
 	if _deck.is_empty() or deck_index < 0 or deck_index >=  _deck.size():
 		return
-		
+	if deck_index == SkillDatabase.CardType.ASSIST and not _assist_available:
+		return
+	
 	if _deck_tween and _deck_tween.is_valid():
-		_deck_tween.kill() 
+		_deck_tween.kill()
+	_release_deck_focus()
 		
 	var prev_index: int = _current_deck_index
 	_current_deck_index =  deck_index
@@ -107,28 +112,45 @@ func slide_to_deck(deck_index: int, animate: bool) -> void:
 		return
 			
 	for i: int in range(_deck.size()):
-		_deck[i].visible = (i == prev_index or i == deck_index)
+		if i != deck_index and i != prev_index:
+			_hide_deck_instant(i)
 	
 	var outgoing: HBoxContainer = _deck[prev_index]
-	var dir: float = 1.0 if deck_index > prev_index else -1.0
-	
-	_focus_first_card(incoming)
+	_deck_tween = create_tween()
+	_deck_tween.tween_property(outgoing, "position:y", _get_hidden_y(prev_index), exit_duration).set_trans(Tween. TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	_deck_tween.tween_callback(func() -> void:
+		_hide_deck_instant(prev_index)
+		incoming.position = Vector2(incoming_home.x, incoming_hidden_y)
+		incoming.visible = true
+		_focus_first_card(incoming)
+	)
+	_deck_tween.tween_property(incoming, "position:y", incoming_home.y, enter_duration).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 
 func close_all_decks(animate:bool = true) -> void:
 	if _deck_tween and _deck_tween.is_valid():
 		_deck_tween.kill() 
-		
-	var focused: Control = get_viewport().gui_get_focus_owner()
-	if focused != null:
-		for deck: HBoxContainer in _deck:
-			if deck.is_ancestor_of(focused):
-				focused.release_focus()
-				break
-		
+	
+	_release_deck_focus()
+	
+	var prev_index: int = _current_deck_index
 	_current_deck_index = -1
-	for i: int in range(_deck.size()):
-		_deck[i].visible = false
 	_update_tab_visual(-1)
+	
+	if not animate or prev_index < 0 or prev_index >= _deck.size() or not _deck[prev_index].visible:
+		for i: int in range(_deck.size()):
+			_hide_deck_instant(i)
+		return
+	
+	for i: int in range(_deck.size()):
+		if i != prev_index:
+			_hide_deck_instant(i)
+	
+	var outgoing: HBoxContainer = _deck[prev_index]
+	_deck_tween = create_tween()
+	_deck_tween.tween_property(outgoing, "position:y", _get_hidden_y(prev_index), exit_duration).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	_deck_tween.tween_callback(func() -> void:
+		_hide_deck_instant(prev_index)	
+	)
 
 # Card UI/UX INTERNAL HELPER
 func _spawn_deck(container: HBoxContainer, skills: Array[Dictionary], card_type: SkillDatabase.CardType) -> void:
