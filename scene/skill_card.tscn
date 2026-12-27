@@ -1,6 +1,13 @@
 [gd_scene format=3 uid="uid://ct5kggbl1a6jy"]
 
 [ext_resource type="Script" uid="uid://crl05oyodh57b" path="res://script/battle_scripts/skill_card.gd" id="1_ksy2o"]
+[ext_resource type="Texture2D" uid="uid://c4e8ee3iv0nyu" path="res://assets/battle/card_technique.png" id="2_p5qtc"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ohc2b"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cjn40"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_41m42"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_4813a"]
 
@@ -16,7 +23,26 @@ offset_right = -819.0
 offset_bottom = -124.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ohc2b")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_cjn40")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_41m42")
+autowrap_mode = 2
 script = ExtResource("1_ksy2o")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1710297002]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("2_p5qtc")
+
+[node name="Cost" type="Label" parent="TextureRect" unique_id=2089217108]
+layout_mode = 0
+offset_left = 86.0
+offset_top = 20.0
+offset_right = 143.0
+offset_bottom = 43.0
+theme_override_colors/font_color = Color(0.343467, 0.13209662, 0.031791925, 1)
+text = "[-15 SP]"
 
 [node name="CardVBox" type="VBoxContainer" parent="." unique_id=806271612]
 layout_mode = 0
@@ -39,7 +65,3 @@ layout_mode = 2
 [node name="TagLabel" type="Label" parent="CardVBox/TagHeader" unique_id=1799470868]
 layout_mode = 2
 text = "[Flavorrr]"
-
-[node name="Cost" type="Label" parent="CardVBox" unique_id=2089217108]
-layout_mode = 2
-text = "[-15 SP]"

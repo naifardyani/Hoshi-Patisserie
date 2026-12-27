@@ -1,7 +1,7 @@
 extends Control
 
-@onready var start_button: Button = %StartButton
-@onready var quit_button: Button = %QuitButton
+@onready var start_button: TextureButton = %StartButton
+@onready var quit_button: TextureButton = %QuitButton
 
 func _on_start_pressed() -> void:
 	start_button.disabled = true

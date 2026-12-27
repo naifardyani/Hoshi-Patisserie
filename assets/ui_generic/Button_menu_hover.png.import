@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c0vnm7han4qj6"
-path="res://.godot/imported/Status_board.png-cc75890897d937af8e73141c20fa3e7a.ctex"
+uid="uid://bfytjpsuytv7t"
+path="res://.godot/imported/Button_menu_hover.png-98958d9b5375bc6e42e16bf257769980.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/battle/Status_board.png"
-dest_files=["res://.godot/imported/Status_board.png-cc75890897d937af8e73141c20fa3e7a.ctex"]
+source_file="res://assets/ui_generic/Button_menu_hover.png"
+dest_files=["res://.godot/imported/Button_menu_hover.png-98958d9b5375bc6e42e16bf257769980.ctex"]
 
 [params]
 

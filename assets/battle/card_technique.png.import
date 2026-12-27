@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cnpx3ryhg451x"
-path="res://.godot/imported/table.png-7eec71a974332668d4ff4f13f94ebf0b.ctex"
+uid="uid://c4e8ee3iv0nyu"
+path="res://.godot/imported/card_technique.png-8f81c68c271d4106e3bcac5ff17bf188.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/battle/table.png"
-dest_files=["res://.godot/imported/table.png-7eec71a974332668d4ff4f13f94ebf0b.ctex"]
+source_file="res://assets/battle/card_technique.png"
+dest_files=["res://.godot/imported/card_technique.png-8f81c68c271d4106e3bcac5ff17bf188.ctex"]
 
 [params]
 
