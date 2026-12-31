@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="CharacterPortraitSet" format=3 uid="uid://b1d5ntgvah6y0"]
+
+[ext_resource type="Texture2D" uid="uid://cvvej6ieclmsk" path="res://assets/characters/hana/Hana_excited.png" id="1_6srah"]
+[ext_resource type="Script" uid="uid://lo8bmuvwquas" path="res://script/resource_script/character_portrait_set.gd" id="1_8fah7"]
+[ext_resource type="Texture2D" uid="uid://dyp8byu07m226" path="res://assets/characters/hana/Hana_happy.png" id="2_hm7dt"]
+[ext_resource type="Texture2D" uid="uid://bet6gl6vqbfmp" path="res://assets/characters/hana/Hana_negative.png" id="3_wskag"]
+[ext_resource type="Texture2D" uid="uid://c366guwhh3ocq" path="res://assets/characters/hana/Hana_normal.png" id="4_8qosr"]
+[ext_resource type="Texture2D" uid="uid://ciflphxisllo0" path="res://assets/characters/hana/Hana_talking.png" id="6_va0i2"]
+
+[resource]
+script = ExtResource("1_8fah7")
+character_id = "bunny_florist"
+normal = ExtResource("4_8qosr")
+talking = ExtResource("6_va0i2")
+excited = ExtResource("1_6srah")
+happy = ExtResource("2_hm7dt")
+negative = ExtResource("3_wskag")
+metadata/_custom_type_script = "uid://lo8bmuvwquas"

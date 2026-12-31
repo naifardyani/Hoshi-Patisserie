@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="CharacterPortraitSet" format=3 uid="uid://cehs1w785rj2n"]
+
+[ext_resource type="Script" uid="uid://lo8bmuvwquas" path="res://script/resource_script/character_portrait_set.gd" id="1_4r2j6"]
+[ext_resource type="Texture2D" uid="uid://cvrbtdipharxq" path="res://assets/characters/kuro/Mr.Kuro_excited.png" id="1_p0usw"]
+[ext_resource type="Texture2D" uid="uid://cp6ligb5efsh7" path="res://assets/characters/kuro/Mr.Kuro_happy.png" id="2_lit8c"]
+[ext_resource type="Texture2D" uid="uid://xhb6qneaksu1" path="res://assets/characters/kuro/Mr.Kuro_negative.png" id="3_q2rpd"]
+[ext_resource type="Texture2D" uid="uid://bk7ltryjfxwwd" path="res://assets/characters/kuro/Mr.Kuro_normal.png" id="4_delyd"]
+[ext_resource type="Texture2D" uid="uid://bolbs7sj33gn7" path="res://assets/characters/kuro/Mr.Kuro_talking.png" id="6_o4jic"]
+
+[resource]
+script = ExtResource("1_4r2j6")
+character_id = "raven_head"
+normal = ExtResource("4_delyd")
+talking = ExtResource("6_o4jic")
+excited = ExtResource("1_p0usw")
+happy = ExtResource("2_lit8c")
+negative = ExtResource("3_q2rpd")
+metadata/_custom_type_script = "uid://lo8bmuvwquas"

@@ -7,6 +7,7 @@ var stats : BattleStats
 var queue : CustomerQueue
 @onready var view : BattleView = %BattleView
 @onready var parallax: BattleParallax = %ParallaxRig
+@onready var customer_view: Control = %CustomerArea
 
 var is_guarding: bool = false
 var _guard_reduction: float = 0.0
@@ -63,6 +64,7 @@ func _start_battle() -> void:
 	
 	_refresh_ui()
 	_announce_customer()
+	await customer_view.play_enter()
 
 func _resolve_techniques_for_night() -> Array[Dictionary]:
 	var all_skills: Array[Dictionary] = SkillDatabase.get_all_technique()
@@ -188,7 +190,8 @@ func _on_finisher_pressed() -> void:
 		_is_serving = false
 		return
 		
-	_next_customer()
+	await customer_view.play_exit()
+	await _next_customer()
 	
 func _next_customer() -> void:
 	if not queue.advance():
@@ -206,7 +209,8 @@ func _next_customer() -> void:
 	is_player_turn = true
 	
 	_refresh_ui()
-	_announce_customer()
+	await _announce_customer()
+	await customer_view.play_enter()
 	
 func _announce_customer() -> void:
 	var customer: Dictionary = queue.current()
@@ -236,9 +240,9 @@ func _end_player_turn() -> void:
 	var dmg: int = BattleConfig.CUSTOMER_STRESS_HP
 	if is_guarding:
 		dmg = int(round(float(dmg) * (1.0 - _guard_reduction)))
-		_react("guard")
+		_react("turn_wait_guarded")
 	else:
-		_set_message("Got normal damage")
+		_react("turn_wait")
 
 	is_guarding = false
 	_guard_reduction = 0.0

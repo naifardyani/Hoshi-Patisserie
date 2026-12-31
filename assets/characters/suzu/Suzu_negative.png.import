@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://nhf3w2h1kjhi"
-path="res://.godot/imported/Suzu.png-5e51b27b90c412cb381584374f085118.ctex"
+uid="uid://4b44ns80aal2"
+path="res://.godot/imported/Suzu_negative.png-3ba47f37f18bc5ad7884c9b56b8d524a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/characters/suzu/Suzu.png"
-dest_files=["res://.godot/imported/Suzu.png-5e51b27b90c412cb381584374f085118.ctex"]
+source_file="res://assets/characters/suzu/Suzu_negative.png"
+dest_files=["res://.godot/imported/Suzu_negative.png-3ba47f37f18bc5ad7884c9b56b8d524a.ctex"]
 
 [params]
 

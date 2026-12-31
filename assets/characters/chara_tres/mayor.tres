@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="CharacterPortraitSet" format=3 uid="uid://c2hen0aipvoyq"]
+
+[ext_resource type="Script" uid="uid://lo8bmuvwquas" path="res://script/resource_script/character_portrait_set.gd" id="1_1y5pg"]
+[ext_resource type="Texture2D" uid="uid://hjuxfu4tgjsk" path="res://assets/characters/mayor/Mayor_excited.png" id="1_xtsky"]
+[ext_resource type="Texture2D" uid="uid://b17cowwr81up6" path="res://assets/characters/mayor/Mayor_happy.png" id="2_qv6oi"]
+[ext_resource type="Texture2D" uid="uid://ctbtghicx8gt" path="res://assets/characters/mayor/Mayor_negative.png" id="3_mj4vl"]
+[ext_resource type="Texture2D" uid="uid://dtt360t317xa6" path="res://assets/characters/mayor/Mayor_normal.png" id="4_4yv3l"]
+[ext_resource type="Texture2D" uid="uid://fsc841t5odol" path="res://assets/characters/mayor/Mayor_talking.png" id="6_bla7f"]
+
+[resource]
+script = ExtResource("1_1y5pg")
+character_id = "bear_mayor"
+normal = ExtResource("4_4yv3l")
+talking = ExtResource("6_bla7f")
+excited = ExtResource("1_xtsky")
+happy = ExtResource("2_qv6oi")
+negative = ExtResource("3_mj4vl")
+metadata/_custom_type_script = "uid://lo8bmuvwquas"

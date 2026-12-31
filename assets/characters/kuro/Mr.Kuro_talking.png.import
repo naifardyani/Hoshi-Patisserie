@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bii5q6vuqli5v"
-path="res://.godot/imported/Suzu_angry.png-0e1af31fc02680c60e6a94017fe2a624.ctex"
+uid="uid://bolbs7sj33gn7"
+path="res://.godot/imported/Mr.Kuro_talking.png-272913946814848549726d0c6fa18d49.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/characters/suzu/Suzu_angry.png"
-dest_files=["res://.godot/imported/Suzu_angry.png-0e1af31fc02680c60e6a94017fe2a624.ctex"]
+source_file="res://assets/characters/kuro/Mr.Kuro_talking.png"
+dest_files=["res://.godot/imported/Mr.Kuro_talking.png-272913946814848549726d0c6fa18d49.ctex"]
 
 [params]
 

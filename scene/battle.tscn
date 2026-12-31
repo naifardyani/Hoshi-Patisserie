@@ -4,13 +4,17 @@
 [ext_resource type="Script" uid="uid://bm5l1lf2agayd" path="res://script/battle_scripts/battle_view.gd" id="2_ebedk"]
 [ext_resource type="PackedScene" uid="uid://ct5kggbl1a6jy" path="res://scene/skill_card.tscn" id="2_soyo5"]
 [ext_resource type="Script" uid="uid://lo8bmuvwquas" path="res://script/resource_script/character_portrait_set.gd" id="4_p56j5"]
-[ext_resource type="Resource" uid="uid://4pypovqpaco4" path="res://assets/characters/chara_tres/suzu_sprites.tres" id="5_ougy3"]
+[ext_resource type="Resource" uid="uid://cn1s4of7fbj5t" path="res://assets/characters/chara_tres/suzu.tres" id="5_ef046"]
 [ext_resource type="Script" uid="uid://dka3b3c21grh8" path="res://script/battle_scripts/battle_parallax.gd" id="6_bdn7b"]
-[ext_resource type="Texture2D" uid="uid://vhghvdhsqlh0" path="res://assets/characters/suzu/Suzu_normal.png" id="6_p56j5"]
+[ext_resource type="Texture2D" uid="uid://bk7ltryjfxwwd" path="res://assets/characters/kuro/Mr.Kuro_normal.png" id="6_o18kk"]
+[ext_resource type="Resource" uid="uid://cehs1w785rj2n" path="res://assets/characters/chara_tres/kuro.tres" id="6_twhda"]
+[ext_resource type="Resource" uid="uid://b1d5ntgvah6y0" path="res://assets/characters/chara_tres/hana.tres" id="7_157xt"]
 [ext_resource type="Texture2D" uid="uid://rex6cr52puo6" path="res://assets/background/Night_Background(Gradient).png" id="7_bdn7b"]
+[ext_resource type="Resource" uid="uid://c2hen0aipvoyq" path="res://assets/characters/chara_tres/mayor.tres" id="8_s3100"]
 [ext_resource type="Texture2D" uid="uid://c2cgjjlmrvy58" path="res://assets/battle/table_rev.png" id="9_bdn7b"]
 [ext_resource type="Texture2D" uid="uid://crpjxvaxu5pip" path="res://assets/battle/status_board_rev.png" id="10_bdn7b"]
 [ext_resource type="Texture2D" uid="uid://tw82i1c6dk5k" path="res://assets/battle/satisfaction_bar/satisBar_under.png" id="11_5mh2w"]
+[ext_resource type="Script" uid="uid://chd46x2w788a0" path="res://script/battle_scripts/customer_view.gd" id="11_157xt"]
 [ext_resource type="Texture2D" uid="uid://xrgbhe4ecdbx" path="res://assets/battle/satisfaction_bar/Subtract.png" id="12_ef046"]
 [ext_resource type="Texture2D" uid="uid://dh7l2kb2f6ehj" path="res://assets/battle/satisfaction_bar/satisBar_progress.png" id="12_o18kk"]
 [ext_resource type="Texture2D" uid="uid://5vakmahb853c" path="res://assets/battle/satisfaction_bar/ex_bar_happy.png" id="14_ef046"]
@@ -34,7 +38,7 @@ script = ExtResource("1_0okv5")
 unique_name_in_owner = true
 script = ExtResource("2_ebedk")
 skill_card_scene = ExtResource("2_soyo5")
-portrait_sets = Array[ExtResource("4_p56j5")]([ExtResource("5_ougy3")])
+portrait_sets = Array[ExtResource("4_p56j5")]([ExtResource("5_ef046"), ExtResource("6_twhda"), ExtResource("7_157xt"), ExtResource("8_s3100")])
 
 [node name="ParallaxRig" type="Parallax2D" parent="." unique_id=1676591861]
 unique_name_in_owner = true
@@ -67,16 +71,18 @@ offset_left = 25.0
 offset_top = -19.0
 offset_right = 1269.0
 offset_bottom = 375.0
+script = ExtResource("11_157xt")
 
 [node name="CustomerPortrait" type="TextureButton" parent="ParallaxRig/CustomerArea" unique_id=838469432]
 unique_name_in_owner = true
-custom_maximum_size = Vector2(320, 550)
+custom_maximum_size = Vector2(400, 550)
 layout_mode = 0
-offset_left = 459.0
-offset_top = 116.0
-offset_right = 779.0
-offset_bottom = 666.0
-texture_normal = ExtResource("6_p56j5")
+offset_left = 445.0
+offset_top = 77.0
+offset_right = 845.0
+offset_bottom = 627.0
+texture_normal = ExtResource("6_o18kk")
+ignore_texture_size = true
 stretch_mode = 5
 
 [node name="ReactionBubble" type="PanelContainer" parent="ParallaxRig/CustomerArea" unique_id=794969506]
